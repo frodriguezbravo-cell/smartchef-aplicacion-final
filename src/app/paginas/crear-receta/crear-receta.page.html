@@ -1,0 +1,74 @@
+<ion-content>
+  <div class="cabecera centrada">
+    <ion-back-button class="cuadro" defaultHref="/app/buscar/colecciones" text="" icon="arrow-back"></ion-back-button>
+    <h1>Crear Receta</h1>
+  </div>
+
+  <div class="contenido">
+    <p class="titulo-grupo">Foto de la receta</p>
+    <div class="foto">
+      <img src="assets/fotos/pesto-nueces.jpg" alt="Tallarines al pesto con nueces" />
+      <button class="cambiar"><ion-icon name="camera-outline"></ion-icon> Cambiar Imagen</button>
+    </div>
+
+    <p class="titulo-grupo">Nombre de la receta</p>
+    <ion-input class="campo" value="Tallarines al Pesto con Nueces" aria-label="Nombre de la receta"></ion-input>
+
+    <p class="titulo-grupo">Descripción</p>
+    <ion-textarea class="campo" [autoGrow]="true" aria-label="Descripción"
+                  value="Una deliciosa pasta fresca con pesto casero de albahaca, piñones y nueces tostadas."></ion-textarea>
+
+    <div class="titulo-con-accion">
+      <p class="titulo-grupo">Ingredientes necesarios</p>
+      <button (click)="anadirIngrediente()"><ion-icon name="add"></ion-icon> Añadir</button>
+    </div>
+    @for (i of ingredientes; track $index) {
+      <div class="fila-blanca">
+        <span><strong>{{ i.nombre }}</strong> {{ i.cantidad }}</span>
+        <button class="papelera" (click)="quitarIngrediente(i)" aria-label="Quitar ingrediente">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+      </div>
+    } @empty {
+      <app-estado-vacio icono="cart-outline" titulo="Sin ingredientes" texto="Añade al menos uno." />
+    }
+
+    <div class="titulo-con-accion">
+      <p class="titulo-grupo">Pasos de preparación</p>
+      <button (click)="anadirPaso()"><ion-icon name="add"></ion-icon> Añadir Paso</button>
+    </div>
+    @for (p of pasos; track $index) {
+      <div class="fila-blanca paso">
+        <ion-icon name="reorder-two-outline" class="arrastrar"></ion-icon>
+        <div>
+          <small>PASO {{ $index + 1 }}</small>
+          <p>{{ p }}</p>
+        </div>
+        <button class="papelera" (click)="quitarPaso($index)" aria-label="Quitar paso">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+      </div>
+    }
+
+    <div class="resumen">
+      <div><small>Tiempo</small><strong>⏱️ 15 min</strong></div>
+      <div><small>Dificultad</small><strong><app-chip-dificultad [dificultad]="'FACIL'" /></strong></div>
+      <div><small>Coste</small><strong>€ Económico</strong></div>
+    </div>
+
+    <p class="titulo-grupo">Preferencias alimentarias</p>
+    <div class="pildoras">
+      @for (p of preferencias; track p) {
+        <ion-chip class="pildora" [class.activo]="elegidas.includes(p)" (click)="cambiarPreferencia(p)">{{ p }}</ion-chip>
+      }
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="botonera">
+    <ion-button expand="block" routerLink="/app/buscar/colecciones" routerDirection="back">Guardar Receta</ion-button>
+    <ion-button expand="block" fill="outline" color="danger" class="eliminar"
+                routerLink="/app/buscar/colecciones" routerDirection="back">Eliminar Receta</ion-button>
+  </div>
+</ion-footer>

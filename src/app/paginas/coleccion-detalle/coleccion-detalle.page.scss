@@ -1,0 +1,19 @@
+.cabecera { padding-top: 12px; }
+.contenido { padding-top: 18px; }
+
+.receta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--app-borde);
+  border-radius: 14px;
+  background: var(--app-superficie);
+
+  img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; }
+  .datos { flex: 1; }
+  strong { font-size: 14px; }
+  p { margin: 4px 0 0; display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ion-color-medium); }
+  a.boton-mini { text-decoration: none; }
+}

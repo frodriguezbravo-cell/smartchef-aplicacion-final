@@ -1,0 +1,32 @@
+<ion-content>
+  <div class="pantalla">
+    <h1>Buscador de Despensa</h1>
+
+    <ion-searchbar placeholder="Busca más ingredientes..." [(ngModel)]="busqueda"></ion-searchbar>
+
+    <p class="titulo">Seleccionados para cocinar</p>
+    <div class="pildoras">
+      @for (s of seleccionados; track s) {
+        <ion-chip class="pildora activo" (click)="quitar(s)">
+          {{ s }} <ion-icon name="close"></ion-icon>
+        </ion-chip>
+      } @empty {
+        <p class="nada">Toca una sugerencia para añadirla.</p>
+      }
+    </div>
+
+    <p class="titulo">Sugerencias de tu despensa</p>
+    <div class="pildoras">
+      @for (s of sugerenciasVisibles; track s) {
+        <ion-chip class="pildora" (click)="anadir(s)">
+          {{ s }} <ion-icon name="add"></ion-icon>
+        </ion-chip>
+      }
+    </div>
+
+    <ion-button expand="block" class="buscar" routerLink="/app/buscar/resultados"
+                [disabled]="seleccionados.length === 0">
+      Buscar {{ seleccionados.length * 6 }} recetas <ion-icon slot="end" name="search-outline"></ion-icon>
+    </ion-button>
+  </div>
+</ion-content>

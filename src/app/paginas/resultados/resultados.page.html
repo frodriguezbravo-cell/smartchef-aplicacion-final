@@ -1,0 +1,27 @@
+<ion-content>
+  <div class="cabecera">
+    <div class="fila">
+      <ion-back-button defaultHref="/app/buscar" text="" icon="arrow-back"></ion-back-button>
+      <h1>Recetas Encontradas</h1>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div class="pildoras">
+      @for (f of filtros; track f) {
+        <ion-chip class="pildora" [class.activo]="f === 'Fácil' && soloFaciles"
+                  (click)="cambiarFiltro(f)">{{ f }}</ion-chip>
+      }
+    </div>
+
+    <div class="lista">
+      @for (r of recetasVisibles; track r.id; let n = $index) {
+        <app-tarjeta-receta class="entrada" [style.--orden]="n" [receta]="r" />
+      } @empty {
+        <app-estado-vacio icono="search-outline" titulo="Sin resultados" texto="Prueba con otros ingredientes.">
+          <ion-button fill="outline" (click)="soloFaciles = false">Quitar filtros</ion-button>
+        </app-estado-vacio>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,30 @@
+<ion-content>
+  <div class="cabecera">
+    <div class="fila">
+      <ion-back-button defaultHref="/app/inicio" text=""></ion-back-button>
+      <h1>Ajustes &amp; Reportes</h1>
+    </div>
+    <p>Tu perfil nutricional, avisos y filtros</p>
+  </div>
+
+  <div class="contenido">
+    <app-aviso titulo="Aviso de Caducidad" texto="Pechuga de pollo expira mañana." />
+
+    <p class="titulo-grupo">Filtros &amp; Preferencias de {{ usuario.nombreCorto }}</p>
+    <div class="pildoras">
+      @for (f of filtros; track f) {
+        <ion-chip class="pildora" [class.activo]="activos.includes(f)" (click)="cambiar(f)">{{ f }}</ion-chip>
+      }
+    </div>
+
+    <p class="titulo-grupo">Métricas de Uso</p>
+    <div class="metrica">
+      <span class="medalla">🥇</span>
+      <div>
+        <strong>Tallarines Rústicos</strong>
+        <p>Cocinada 4 veces este mes</p>
+      </div>
+      <span class="top">Favorito Top</span>
+    </div>
+  </div>
+</ion-content>

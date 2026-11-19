@@ -1,0 +1,55 @@
+<ion-content class="ion-padding">
+  <div class="pantalla">
+
+    @if (paso === 1) {
+      <ion-card class="tarjeta">
+        <img src="assets/fotos/onboarding.jpg" alt="Tomates, albahaca y ajos sobre una mesa de madera" />
+        <div class="cuerpo">
+          <span class="mini-titulo">Búsqueda Inteligente</span>
+          <h2>"Tengo tomates, albahaca y pasta..."</h2>
+          <p class="verde">✨ ¡Encontramos 5 recetas que puedes preparar!</p>
+        </div>
+      </ion-card>
+
+      <h1>Añade tus ingredientes</h1>
+      <p class="explicacion">Ingresa lo que tienes en tu despensa. SmartChef te sugerirá de inmediato
+        platos deliciosos sin necesidad de ir a comprar.</p>
+    } @else {
+      <ion-card class="tarjeta resumen">
+        <div class="cuerpo">
+          <h4>Resumen de la semana</h4>
+          <div class="dato">
+            <ion-icon name="checkmark-circle" color="secondary"></ion-icon>
+            <span>Evitaste desperdiciar 1.2 kg</span>
+            <small class="verde">¡Buen trabajo!</small>
+          </div>
+          <div class="dato">
+            <ion-icon name="heart-outline" color="primary"></ion-icon>
+            <span>Consumo semanal calórico</span>
+            <small>1.850 kcal/día</small>
+          </div>
+        </div>
+      </ion-card>
+
+      <h1>Despensa e Historial</h1>
+      <p class="explicacion">Controla las fechas de caducidad con alertas tempranas, genera listas de la
+        compra al instante y realiza un seguimiento de tu historial de comidas.</p>
+    }
+
+    <!-- Puntos del carrusel -->
+    <div class="puntos">
+      <span [class.activo]="paso === 1"></span>
+      <span [class.activo]="paso === 2"></span>
+    </div>
+
+    <div class="botones">
+      @if (paso === 1) {
+        <ion-button class="crema" routerLink="/registro">Omitir</ion-button>
+        <ion-button (click)="paso = 2">Siguiente <ion-icon slot="end" name="arrow-forward"></ion-icon></ion-button>
+      } @else {
+        <ion-button class="crema" (click)="paso = 1">Atrás</ion-button>
+        <ion-button routerLink="/registro">Empezar <ion-icon slot="end" name="checkmark"></ion-icon></ion-button>
+      }
+    </div>
+  </div>
+</ion-content>

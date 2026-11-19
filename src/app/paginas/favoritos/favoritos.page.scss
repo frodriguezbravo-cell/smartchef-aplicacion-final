@@ -1,0 +1,24 @@
+.cabecera { padding-top: 12px; }
+
+.cuadrado {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--ion-color-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.contenido { padding-top: 16px; }
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));   /* 2 columnas en móvil */
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.todo-el-ancho { grid-column: 1 / -1; }

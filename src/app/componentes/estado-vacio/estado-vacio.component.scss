@@ -1,0 +1,10 @@
+:host { display: block; }
+
+.vacio {
+  text-align: center;
+  padding: 40px 24px;
+
+  ion-icon { font-size: 44px; color: var(--app-gris); }
+  h3 { margin: 10px 0 4px; font-size: 18px; }
+  p { margin: 0 0 16px; color: var(--ion-color-medium); font-size: 14px; }
+}

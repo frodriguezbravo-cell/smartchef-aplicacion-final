@@ -1,0 +1,19 @@
+<ion-content>
+  <div class="contenido">
+    <div class="saludo">
+      <div>
+        <p>Hola de nuevo,</p>
+        <h1>{{ usuario.nombreCorto }} Cocina 🍳</h1>
+      </div>
+      <a class="avatar" routerLink="/app/inicio/perfil" aria-label="Mi perfil">
+        <img [src]="usuario.fotoChef" [alt]="usuario.nombre" />
+      </a>
+    </div>
+
+    <app-aviso routerLink="/app/despensa" titulo="2 ingredientes vencen pronto"
+               texto="Tu pechuga de pollo y tomates expiran mañana." />
+
+    <h2>Sugerido para hoy</h2>
+    <app-tarjeta-receta [receta]="sugerida" ruta="/app/inicio/receta" [conCorazon]="true" />
+  </div>
+</ion-content>

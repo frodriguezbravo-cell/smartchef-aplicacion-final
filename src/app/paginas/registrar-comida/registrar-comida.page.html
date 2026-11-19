@@ -1,0 +1,62 @@
+<ion-content>
+  <div class="cabecera centrada">
+    <ion-back-button class="cuadro" defaultHref="/app/historial" text="" icon="arrow-back"></ion-back-button>
+    <h1>Registrar Comida</h1>
+  </div>
+
+  <div class="contenido">
+    <div class="dos-columnas">
+      <div>
+        <p class="titulo-grupo">Fecha</p>
+        <div class="campo-fijo">Hoy (14 Oct) <ion-icon name="calendar-outline"></ion-icon></div>
+      </div>
+      <div>
+        <p class="titulo-grupo">Momento del día</p>
+        <ion-select class="campo" interface="action-sheet" [(ngModel)]="momento"
+                    aria-label="Momento del día" cancelText="Cancelar">
+          <ion-select-option value="Desayuno">Desayuno</ion-select-option>
+          <ion-select-option value="Almuerzo">Almuerzo</ion-select-option>
+          <ion-select-option value="Merienda">Merienda</ion-select-option>
+          <ion-select-option value="Cena">Cena</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <p class="titulo-grupo">Origen de la comida</p>
+    <ion-segment [(ngModel)]="origen">
+      <ion-segment-button value="RECETA"><ion-label>Receta Guardada</ion-label></ion-segment-button>
+      <ion-segment-button value="MANUAL"><ion-label>Entrada Manual</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @if (origen === 'RECETA') {
+      <p class="titulo-grupo">Receta cocinada</p>
+      <div class="campo-fijo">{{ receta.nombre }} 🍳 <ion-icon name="search-outline"></ion-icon></div>
+    } @else {
+      <p class="titulo-grupo">¿Qué has comido?</p>
+      <ion-input class="campo" placeholder="Ej.: Ensalada de la casa" aria-label="Comida"></ion-input>
+    }
+
+    <p class="titulo-grupo">Raciones consumidas</p>
+    <div class="campo-fijo">
+      <strong>{{ raciones }} raciones</strong>
+      <div class="botones">
+        <button class="boton-mini" (click)="menos()" aria-label="Menos"><ion-icon name="remove"></ion-icon></button>
+        <button class="boton-mini" (click)="mas()" aria-label="Más"><ion-icon name="add"></ion-icon></button>
+      </div>
+    </div>
+
+    <p class="titulo-grupo">Calorías estimadas</p>
+    <div class="campo-fijo">{{ calorias }} kcal</div>
+    <p class="ayuda">Sugerido automáticamente: {{ receta.calorias }} kcal por ración (x{{ raciones }} raciones).</p>
+
+    <p class="titulo-grupo">Notas de la comida</p>
+    <ion-textarea class="campo" [autoGrow]="true" aria-label="Notas"
+                  placeholder="Ej. Quedó delicioso, tal vez añadir menos albahaca la próxima vez..."></ion-textarea>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="botonera">
+    <ion-button expand="block" routerLink="/app/historial" routerDirection="back">Registrar Comida</ion-button>
+  </div>
+</ion-footer>

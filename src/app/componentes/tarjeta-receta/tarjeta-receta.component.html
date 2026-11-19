@@ -1,0 +1,27 @@
+<ion-card [routerLink]="[ruta(), receta().id]" [button]="true">
+  <div class="foto">
+    <img [src]="receta().foto" [alt]="receta().nombre" loading="lazy" />
+  </div>
+
+  <div class="cuerpo">
+    <div class="arriba">
+      <span class="etiqueta" [class.roja]="!receta().completa">{{ receta().etiqueta }}</span>
+      @if (conCorazon()) {
+        <ion-icon class="corazon" [name]="receta().favorita ? 'heart' : 'heart-outline'"></ion-icon>
+      } @else {
+        <span class="coste" [class.rojo]="receta().coste === 'Barato'">€ {{ receta().coste }}</span>
+      }
+    </div>
+
+    <h3>{{ receta().nombre }}</h3>
+
+    <div class="pie">
+      <span><ion-icon name="time-outline"></ion-icon> {{ receta().minutos }} min</span>
+      @if (conCorazon()) {
+        <span>€ {{ receta().coste }}</span>
+      } @else {
+        <app-chip-dificultad [dificultad]="receta().dificultad" />
+      }
+    </div>
+  </div>
+</ion-card>

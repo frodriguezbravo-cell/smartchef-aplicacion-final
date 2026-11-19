@@ -1,0 +1,9 @@
+<div class="aviso" [class.exito]="tipo() === 'exito'">
+  <ion-icon [name]="icono()" aria-hidden="true"></ion-icon>
+  <div>
+    @if (titulo()) {
+      <strong>{{ titulo() }}</strong>
+    }
+    <p>{{ texto() }}</p>
+  </div>
+</div>

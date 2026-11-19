@@ -1,0 +1,37 @@
+<ion-content>
+  <div class="contenido">
+    <div class="cabecera-despensa">
+      <div>
+        <h1>Mi Despensa</h1>
+        <p>Gestiona tus ingredientes reales</p>
+      </div>
+      <a class="cuadrado" routerLink="/app/despensa/lista-compra" aria-label="Lista de la compra">🍳</a>
+      <a class="cuadrado" routerLink="/ingrediente/nuevo" aria-label="Añadir ingrediente">
+        <ion-icon name="add"></ion-icon>
+      </a>
+    </div>
+
+    @for (i of ingredientes; track i.id; let n = $index) {
+      <div class="ingrediente entrada" [style.--orden]="n">
+        <div class="datos">
+          <strong>{{ i.nombre }}</strong>
+          <p>
+            Cant: {{ i.cantidad }}{{ i.unidad === 'unidades' ? ' unidades' : i.unidad }}
+            <span [class.urgente]="esUrgente(i)">{{ i.vence }}</span>
+          </p>
+        </div>
+        <a class="boton-mini" [routerLink]="['/ingrediente', i.id]" aria-label="Editar">
+          <ion-icon name="pencil"></ion-icon>
+        </a>
+        <button class="boton-mini rojo" (click)="borrar(i)" aria-label="Eliminar">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+      </div>
+    } @empty {
+      <app-estado-vacio icono="archive-outline" titulo="Tu despensa está vacía"
+                        texto="Añade lo que tienes en casa para recibir recetas.">
+        <ion-button routerLink="/ingrediente/nuevo">Añadir ingrediente</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+</ion-content>

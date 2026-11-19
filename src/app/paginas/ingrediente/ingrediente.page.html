@@ -1,0 +1,70 @@
+<ion-content>
+  <div class="cabecera">
+    <div class="fila">
+      <ion-back-button class="cuadro" defaultHref="/app/despensa" text="" icon="arrow-back"></ion-back-button>
+      <h1>Ingrediente Despensa</h1>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <p class="titulo-grupo">Nombre del ingrediente</p>
+    <ion-input class="campo" [value]="ingrediente?.nombre" placeholder="Ej.: Pechuga de Pollo"
+               aria-label="Nombre del ingrediente"></ion-input>
+    <p class="ayuda">Usa un nombre claro para que el buscador inteligente lo reconozca.</p>
+
+    <div class="dos-columnas">
+      <div>
+        <p class="titulo-grupo">Cantidad</p>
+        <ion-input class="campo" type="number" [value]="ingrediente?.cantidad" aria-label="Cantidad"></ion-input>
+      </div>
+      <div>
+        <p class="titulo-grupo">Unidad</p>
+        <ion-select class="campo" interface="action-sheet" [value]="ingrediente?.unidad ?? 'g'"
+                    aria-label="Unidad" cancelText="Cancelar">
+          <ion-select-option value="g">Gramos (g)</ion-select-option>
+          <ion-select-option value="kg">Kilos (kg)</ion-select-option>
+          <ion-select-option value="ml">Mililitros (ml)</ion-select-option>
+          <ion-select-option value="l">Litros (l)</ion-select-option>
+          <ion-select-option value="unidades">Unidades</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <p class="titulo-grupo">Categoría</p>
+    <ion-select class="campo" interface="action-sheet" [value]="ingrediente?.categoria ?? 'Verdulería'"
+                aria-label="Categoría" cancelText="Cancelar">
+      @for (c of categorias; track c.nombre) {
+        <ion-select-option [value]="c.nombre">{{ c.emoji }} {{ c.nombre }}</ion-select-option>
+      }
+    </ion-select>
+
+    <p class="titulo-grupo">Fecha de caducidad</p>
+    <div class="campo-fecha">
+      <ion-datetime-button datetime="fecha-caducidad"></ion-datetime-button>
+      <ion-icon name="calendar-outline"></ion-icon>
+    </div>
+
+    <app-aviso class="separado" titulo="Aviso de Vencimiento Activo"
+               texto="Te notificaremos 2 días antes de que caduque el ingrediente." />
+
+    <app-aviso class="separado" tipo="exito" icono="checkmark"
+               texto="Los ingredientes agregados aquí se restarán automáticamente cuando registres que los cocinas." />
+  </div>
+
+  <!-- El calendario vive dentro de una ventana que se abre al tocar la fecha -->
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="fecha-caducidad" presentation="date" locale="es-ES" [firstDayOfWeek]="1"
+                    [value]="ingrediente?.caducidad ?? '2026-10-15'"
+                    [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<ion-footer>
+  <div class="botonera">
+    <ion-button expand="block" routerLink="/app/despensa" routerDirection="back">Guardar Ingrediente</ion-button>
+    <ion-button expand="block" fill="outline" color="danger" class="eliminar"
+                routerLink="/app/despensa" routerDirection="back">Eliminar de la Despensa</ion-button>
+  </div>
+</ion-footer>

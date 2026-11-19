@@ -1,0 +1,50 @@
+<ion-content>
+  <div class="cabecera">
+    <div class="fila">
+      <ion-back-button defaultHref="/app/inicio" text="" icon="arrow-back"></ion-back-button>
+      <h1>Historial Semanal</h1>
+    </div>
+    <p>Seguimiento de comidas preparadas por {{ usuario.nombreCorto }}</p>
+  </div>
+
+  <div class="contenido">
+    <!-- Semana -->
+    <div class="semana">
+      @for (d of dias; track d.numero) {
+        <button [class.activo]="d.numero === diaElegido" (click)="diaElegido = d.numero">
+          <small>{{ d.letra }}</small>
+          <strong>{{ d.numero }}</strong>
+        </button>
+      }
+    </div>
+
+    <div class="consumo">
+      <div>
+        <small>Consumo diario sugerido</small>
+        <strong>1.850 kcal del menú semanal</strong>
+      </div>
+      <ion-icon name="pie-chart-outline"></ion-icon>
+    </div>
+
+    <p class="titulo-grupo">Comidas registradas (hoy)</p>
+
+    @if (diaElegido === 14) {
+      @for (c of comidas; track c.id) {
+        <a class="comida" [routerLink]="c.recetaId ? ['/app/historial/receta', c.recetaId] : null">
+          <span class="emoji">{{ c.emoji }}</span>
+          <div>
+            <small>{{ c.momento }}</small>
+            <strong>{{ c.nombre }}</strong>
+          </div>
+          <span class="kcal">{{ c.kcal }} kcal</span>
+        </a>
+      }
+    } @else {
+      <app-estado-vacio icono="book-outline" titulo="Sin comidas" texto="No registraste nada este día." />
+    }
+
+    <ion-button expand="block" class="crema" routerLink="/registrar-comida">
+      Registrar otra comida <ion-icon slot="end" name="add"></ion-icon>
+    </ion-button>
+  </div>
+</ion-content>

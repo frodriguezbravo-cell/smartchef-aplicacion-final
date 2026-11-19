@@ -1,2 +1,77 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// Paleta de SmartChef (sacada del Figma)
+//   primary   · Terracota  #D34E36  → botones, pestaña activa, chips activos
+//   secondary · Albahaca   #4E7966  → mensajes positivos, "Guardar en despensa"
+//   texto     · Cacao      #2A1D20
+//   fondo     · Crema      #FDFBF7
+
+:root {
+  /* ── Tipografía ─────────────────────────────── */
+  --ion-font-family: 'Inter', system-ui, sans-serif;          /* textos */
+  --app-fuente-titulos: 'Lora', Georgia, serif;               /* títulos (variable nuestra) */
+
+  /* ── Fondo y texto ──────────────────────────── */
+  --ion-background-color: #fdfbf7;
+  --ion-background-color-rgb: 253, 251, 247;
+  --ion-text-color: #2a1d20;
+  --ion-text-color-rgb: 42, 29, 32;
+
+  /* ── Colores con nombre ─────────────────────── */
+  --ion-color-primary: #d34e36;
+  --ion-color-primary-rgb: 211, 78, 54;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ba4530;
+  --ion-color-primary-tint: #d7604a;
+
+  --ion-color-secondary: #4e7966;
+  --ion-color-secondary-rgb: 78, 121, 102;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #456a5a;
+  --ion-color-secondary-tint: #608675;
+
+  --ion-color-tertiary: #f5f2ea;
+  --ion-color-tertiary-rgb: 245, 242, 234;
+  --ion-color-tertiary-contrast: #2a1d20;
+  --ion-color-tertiary-contrast-rgb: 42, 29, 32;
+  --ion-color-tertiary-shade: #d8d5ce;
+  --ion-color-tertiary-tint: #f6f3ec;
+
+  --ion-color-success: #3f8f5f;
+  --ion-color-success-rgb: 63, 143, 95;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #387e54;
+  --ion-color-success-tint: #529a6f;
+
+  --ion-color-warning: #d98a1a;
+  --ion-color-warning-rgb: 217, 138, 26;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #bf7917;
+  --ion-color-warning-tint: #dd9531;
+
+  --ion-color-danger: #c53030;
+  --ion-color-danger-rgb: 197, 48, 48;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ad2a2a;
+  --ion-color-danger-tint: #cb4545;
+
+  --ion-color-medium: #635659;
+  --ion-color-medium-rgb: 99, 86, 89;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #574c4e;
+  --ion-color-medium-tint: #73676a;
+
+  /* ── Variables propias de SmartChef ─────────── */
+  --app-superficie: #ffffff;                 /* fondo de tarjetas y campos */
+  --app-borde: #efece6;                      /* líneas finas */
+  --app-crema: #f5f2ea;                      /* chips y botones secundarios */
+  --app-gris: #998e90;                       /* textos pequeños y apagados */
+  --app-verde-suave: #e8efea;                /* fondo de mensajes positivos */
+  --app-rojo-suave: #fff5f5;                 /* fondo de avisos */
+  --app-radio: 16px;                         /* redondeo de tarjetas */
+  --app-sombra: 0 1px 2px rgba(42, 29, 32, .04), 0 4px 14px rgba(42, 29, 32, .05);
+}

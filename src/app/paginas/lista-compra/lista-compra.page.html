@@ -1,0 +1,46 @@
+<ion-content>
+  <div class="cabecera">
+    <div class="fila">
+      <ion-back-button defaultHref="/app/despensa" text="" icon="arrow-back"></ion-back-button>
+      <h1>Lista de Compras</h1>
+    </div>
+    <p>Generada de Pechuga Rústica y Despensa</p>
+  </div>
+
+  <div class="contenido">
+    <div class="anadir">
+      <ion-input placeholder="Añadir ingrediente manualmente..." [(ngModel)]="nuevo"
+                 (keyup.enter)="anadir()" aria-label="Nuevo ingrediente"></ion-input>
+      <button (click)="anadir()" aria-label="Añadir"><ion-icon name="add"></ion-icon></button>
+    </div>
+
+    @for (c of categorias; track c.nombre) {
+      @if (itemsDe(c.nombre).length > 0) {
+        <p class="categoria">{{ c.emoji }} {{ c.nombre }}</p>
+
+        @for (i of itemsDe(c.nombre); track i.id) {
+          <div class="item" [class.comprado]="i.comprado">
+            <div class="datos">
+              <strong>{{ i.nombre }}</strong>
+              <p>Categoría: {{ i.categoria }}</p>
+            </div>
+            <div class="contador">
+              <button (click)="menos(i)" aria-label="Menos"><ion-icon name="remove"></ion-icon></button>
+              {{ i.cantidad }}
+              <button (click)="mas(i)" aria-label="Más"><ion-icon name="add"></ion-icon></button>
+            </div>
+            <ion-checkbox [(ngModel)]="i.comprado" aria-label="Comprado"></ion-checkbox>
+          </div>
+        }
+      }
+    }
+
+    @if (items.length === 0) {
+      <app-estado-vacio icono="cart-outline" titulo="Lista vacía" texto="Añade arriba lo que necesites comprar." />
+    }
+
+    <ion-button expand="block" color="secondary" routerLink="/app/despensa" routerDirection="back">
+      Guardar comprados en Despensa <ion-icon slot="end" name="archive-outline"></ion-icon>
+    </ion-button>
+  </div>
+</ion-content>

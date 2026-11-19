@@ -1,0 +1,21 @@
+<ion-content [fullscreen]="true">
+  <!-- Zona 1: la foto con la marca -->
+  <div class="portada">
+    <img src="assets/fotos/bienvenida.jpg" alt="" />
+    <span class="marca"><ion-icon name="star-outline"></ion-icon> SMARTCHEF APP</span>
+  </div>
+
+  <!-- Zona 2: el mensaje y los botones -->
+  <div class="texto">
+    <h1>Cocina con lo que tienes a mano</h1>
+    <p>Reduce el desperdicio alimentario, ahorra dinero y descubre recetas personalizadas
+       según los ingredientes reales en tu cocina.</p>
+
+    <ion-button expand="block" routerLink="/onboarding">
+      Empezar Ahora <ion-icon slot="end" name="arrow-forward"></ion-icon>
+    </ion-button>
+    <ion-button expand="block" class="crema" routerLink="/app/inicio" routerDirection="root">
+      Ya tengo cuenta
+    </ion-button>
+  </div>
+</ion-content>

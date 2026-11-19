@@ -1,0 +1,26 @@
+<ion-content>
+  <div class="contenido">
+    <div class="titulo">
+      <div>
+        <h1>Mis Colecciones</h1>
+        <p>Agrupa tus recetas según tu rutina</p>
+      </div>
+      <a class="cuadrado" routerLink="/crear-receta" aria-label="Crear receta">
+        <ion-icon name="folder-open-outline"></ion-icon>
+      </a>
+    </div>
+
+    @for (c of colecciones; track c.id) {
+      <ion-item class="coleccion" [routerLink]="['/app/buscar/colecciones', c.id]" [button]="true"
+                lines="none" [detail]="true">
+        <ion-thumbnail slot="start">
+          <img [src]="c.foto" [alt]="c.nombre" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ c.nombre }}</h2>
+          <p>{{ c.total }} recetas guardadas</p>
+        </ion-label>
+      </ion-item>
+    }
+  </div>
+</ion-content>

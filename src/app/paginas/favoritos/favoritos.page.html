@@ -1,0 +1,29 @@
+<ion-content>
+  <div class="cabecera">
+    <a class="cuadrado" routerLink="/app/buscar/colecciones" aria-label="Mis colecciones">
+      <ion-icon name="folder-open-outline"></ion-icon>
+    </a>
+    <div class="fila">
+      <ion-back-button defaultHref="/app/buscar" text="" icon="arrow-back"></ion-back-button>
+      <h1>Mis Favoritos</h1>
+    </div>
+    <p>Tus recetas guardadas para cualquier ocasión</p>
+  </div>
+
+  <div class="contenido">
+    <div class="pildoras">
+      <ion-chip class="pildora" [class.activo]="filtro === 'TODOS'" (click)="filtro = 'TODOS'">Todos (12)</ion-chip>
+      <ion-chip class="pildora" [class.activo]="filtro === 'RAPIDOS'" (click)="filtro = 'RAPIDOS'">Rápidos</ion-chip>
+      <ion-chip class="pildora" [class.activo]="filtro === 'GLUTEN'" (click)="filtro = 'GLUTEN'">Sin Gluten</ion-chip>
+      <ion-chip class="pildora" routerLink="/app/buscar">Buscar</ion-chip>
+    </div>
+
+    <div class="rejilla">
+      @for (r of recetasVisibles; track r.id; let n = $index) {
+        <app-tarjeta-mini class="entrada" [style.--orden]="n" [receta]="r" />
+      } @empty {
+        <app-estado-vacio class="todo-el-ancho" icono="heart-outline" titulo="Sin favoritos" />
+      }
+    </div>
+  </div>
+</ion-content>

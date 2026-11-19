@@ -1,0 +1,13 @@
+<ion-card [routerLink]="[ruta(), receta().id]" [button]="true">
+  <div class="foto">
+    <img [src]="receta().foto" [alt]="receta().nombre" loading="lazy" />
+  </div>
+  <div class="cuerpo">
+    <div class="arriba">
+      <span class="etiqueta">{{ receta().etiqueta }}</span>
+      <ion-icon [name]="receta().favorita ? 'heart' : 'heart-outline'"></ion-icon>
+    </div>
+    <h3>{{ receta().nombre }}</h3>
+    <p><ion-icon name="time-outline"></ion-icon> {{ receta().minutos }} min &nbsp; € {{ receta().coste }}</p>
+  </div>
+</ion-card>

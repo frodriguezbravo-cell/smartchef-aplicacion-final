@@ -1,0 +1,29 @@
+<ion-content>
+  <div class="cabecera">
+    <div class="fila">
+      <ion-back-button defaultHref="/app/buscar/colecciones" text="" icon="arrow-back"></ion-back-button>
+      <h1>{{ coleccion?.nombre }}</h1>
+    </div>
+    <p>Colección culinaria activa • {{ coleccion?.total }} Recetas</p>
+  </div>
+
+  <div class="contenido">
+    @for (r of recetas; track r.id) {
+      <div class="receta">
+        <img [src]="r.foto" [alt]="r.nombre" />
+        <div class="datos">
+          <strong>{{ r.nombre }}</strong>
+          <p>⏱️ {{ r.minutos }} min • <app-chip-dificultad [dificultad]="r.dificultad" /></p>
+        </div>
+        <a class="boton-mini" [routerLink]="['/app/buscar/receta', r.id]" aria-label="Abrir receta">
+          <ion-icon name="open-outline"></ion-icon>
+        </a>
+        <button class="boton-mini rojo" (click)="quitar(r)" aria-label="Quitar de la colección">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+    } @empty {
+      <app-estado-vacio icono="folder-open-outline" titulo="Colección vacía" />
+    }
+  </div>
+</ion-content>

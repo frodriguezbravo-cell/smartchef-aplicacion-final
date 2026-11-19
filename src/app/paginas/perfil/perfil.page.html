@@ -1,0 +1,29 @@
+<ion-content>
+  <div class="cabecera">
+    <ion-back-button defaultHref="/app/inicio" text="" icon="arrow-back"></ion-back-button>
+  </div>
+
+  <div class="contenido">
+    <div class="persona">
+      <img [src]="usuario.foto" [alt]="usuario.nombre" />
+      <h1>{{ usuario.nombre }}</h1>
+      <p>Hogar: {{ usuario.hogar }} | Foco: {{ usuario.foco }}</p>
+    </div>
+
+    <h2>Preferencias Alimentarias</h2>
+    @for (p of usuario.preferencias; track p.nombre) {
+      <div class="fila">
+        <span>{{ p.nombre }}</span>
+        <strong>{{ p.valor }}</strong>
+      </div>
+    }
+
+    <a class="alertas" routerLink="/app/inicio/ajustes">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <div>
+        <strong>Alertas de Caducidad</strong>
+        <p>Notificarme antes de que venzan ingredientes.</p>
+      </div>
+    </a>
+  </div>
+</ion-content>

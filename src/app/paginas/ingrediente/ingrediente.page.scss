@@ -1,0 +1,41 @@
+.cabecera { padding-top: 12px; }
+
+/* Flecha atrás dentro de un cuadrado crema */
+ion-back-button.cuadro {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--app-crema);
+  margin-right: 10px;
+}
+
+.ayuda { margin: 6px 0 0; font-size: 11px; color: var(--ion-color-medium); }
+
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.campo-fecha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--app-borde);
+  border-radius: 12px;
+  background: var(--app-superficie);
+
+  ion-icon { font-size: 20px; color: var(--ion-color-medium); }
+}
+
+ion-datetime-button::part(native) {
+  background: transparent;
+  color: var(--ion-text-color);
+  font-size: 15px;
+}
+
+.separado { margin-top: 18px; }
+
+ion-footer { box-shadow: none; }
+
+ion-button.eliminar {
+  --background: var(--app-rojo-suave);
+  --border-width: 1.5px;
+}

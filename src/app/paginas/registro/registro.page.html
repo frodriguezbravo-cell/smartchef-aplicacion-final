@@ -1,0 +1,28 @@
+<ion-content class="ion-padding">
+  <div class="pantalla">
+    <h1>Crear Cuenta</h1>
+    <p class="subtitulo">Regístrate de forma accesible para guardar tus datos culinarios.</p>
+
+    <p class="label">Nombre Completo</p>
+    <ion-input class="campo" placeholder="Escribe tu nombre..." aria-label="Nombre completo"></ion-input>
+
+    <p class="label">Correo Electrónico</p>
+    <ion-input class="campo" type="email" value="julian.cocina@email.com" aria-label="Correo electrónico"></ion-input>
+
+    <p class="label">Preferencias Dietéticas Iniciales</p>
+    <div class="pildoras">
+      @for (p of preferencias; track p) {
+        <ion-chip class="pildora" [class.activo]="elegidas.includes(p)" (click)="cambiar(p)">{{ p }}</ion-chip>
+      }
+    </div>
+
+    <div class="botones">
+      <ion-button expand="block" routerLink="/app/inicio" routerDirection="root">
+        Registrarme <ion-icon slot="end" name="checkmark"></ion-icon>
+      </ion-button>
+      <ion-button expand="block" class="crema" routerLink="/app/inicio" routerDirection="root">
+        Acceder con Google <ion-icon slot="end" name="logo-google"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

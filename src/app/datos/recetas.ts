@@ -1,0 +1,147 @@
+import { Receta } from '../modelos/receta';
+
+const POLLO_INGREDIENTES = [
+  { nombre: 'Pechuga de Pollo', cantidad: '400g', enDespensa: true },
+  { nombre: 'Tomates Cherry', cantidad: '250g', enDespensa: true },
+  { nombre: 'Albahaca Fresca', cantidad: '15g', enDespensa: false },
+  { nombre: 'Ajo Fresco', cantidad: '2 dientes', enDespensa: true },
+];
+
+const POLLO_PASOS = [
+  'Sellar las pechugas en una sartén caliente con aceite por 5 min por lado hasta dorar.',
+  'Añadir los ajos fileteados y tomates cherry. Cocinar hasta que los tomates suelten jugo rústico.',
+];
+
+export const RECETAS: Receta[] = [
+  {
+    id: 1, nombre: 'Pechuga de Pollo Rústica al Tomate',
+    descripcion: 'Un almuerzo jugoso de pollo sellado lentamente con tomates asados al ajo y hojas frescas de albahaca.',
+    foto: 'assets/fotos/pollo-rustico.jpg', fotoDetalle: 'assets/fotos/pollo-rustico-detalle.jpg',
+    minutos: 20, dificultad: 'FACIL', coste: 'Barato',
+    etiqueta: 'Tienes todo en la despensa', completa: true,
+    calorias: 380, proteinas: 34, grasas: 12, carbohidratos: 8,
+    ingredientes: POLLO_INGREDIENTES, pasos: POLLO_PASOS, favorita: false,
+  },
+  {
+    id: 2, nombre: 'Guiso de Pasta Veloz al Tomate y Albahaca',
+    descripcion: 'Pasta corta guisada en una sola sartén con tomate, ajo y albahaca. Lista en un cuarto de hora.',
+    foto: 'assets/fotos/guiso-pasta.jpg', fotoDetalle: 'assets/fotos/guiso-pasta.jpg',
+    minutos: 15, dificultad: 'MUY_FACIL', coste: 'Económico',
+    etiqueta: 'Falta 1 ingrediente (Pasta)', completa: false,
+    calorias: 450, proteinas: 14, grasas: 9, carbohidratos: 72,
+    ingredientes: [
+      { nombre: 'Pasta Fusilli', cantidad: '200g', enDespensa: false },
+      { nombre: 'Tomates Cherry', cantidad: '250g', enDespensa: true },
+      { nombre: 'Albahaca Fresca', cantidad: '15g', enDespensa: true },
+      { nombre: 'Ajo Fresco', cantidad: '1 diente', enDespensa: true },
+    ],
+    pasos: [
+      'Sofreír el ajo picado con un chorro de aceite.',
+      'Añadir la pasta, los tomates y agua hasta cubrir. Cocinar 12 min removiendo y terminar con albahaca.',
+    ],
+    favorita: false,
+  },
+  {
+    id: 3, nombre: 'Tallarines con Tomate Rústico y Albahaca',
+    descripcion: 'Tallarines con una salsa rústica de tomate fresco, ajo y albahaca recién cortada.',
+    foto: 'assets/fotos/tallarines-tomate.jpg', fotoDetalle: 'assets/fotos/tallarines-tomate.jpg',
+    minutos: 15, dificultad: 'FACIL', coste: 'Económico',
+    etiqueta: '90% ingredientes listos', completa: true,
+    calorias: 580, proteinas: 16, grasas: 14, carbohidratos: 88,
+    ingredientes: [
+      { nombre: 'Tallarines', cantidad: '200g', enDespensa: true },
+      { nombre: 'Tomates Cherry', cantidad: '250g', enDespensa: true },
+      { nombre: 'Albahaca Fresca', cantidad: '15g', enDespensa: false },
+      { nombre: 'Ajo Fresco', cantidad: '2 dientes', enDespensa: true },
+    ],
+    pasos: [
+      'Cocer los tallarines en agua con sal según el paquete.',
+      'Saltear ajo y tomates, aplastarlos ligeramente y mezclar con la pasta y la albahaca.',
+    ],
+    favorita: true,
+  },
+  {
+    id: 4, nombre: 'Pechuga de Pollo Rústica',
+    descripcion: 'Un almuerzo jugoso de pollo sellado lentamente con tomates asados al ajo y hojas frescas de albahaca.',
+    foto: 'assets/fotos/pollo-sarten.jpg', fotoDetalle: 'assets/fotos/pollo-plato.jpg',
+    minutos: 20, dificultad: 'FACIL', coste: 'Económico',
+    etiqueta: '90% Match', completa: true,
+    calorias: 380, proteinas: 34, grasas: 12, carbohidratos: 8,
+    ingredientes: POLLO_INGREDIENTES, pasos: POLLO_PASOS,
+    favorita: true, valoracion: 4.9, votos: 24, guardadaEn: 'Cenas Rápidas',
+  },
+  {
+    id: 5, nombre: 'Fusilli Alfredo con Brócoli',
+    descripcion: 'Fusilli con una salsa cremosa de queso y brócoli salteado.',
+    foto: 'assets/fotos/fusilli-brocoli.jpg', fotoDetalle: 'assets/fotos/fusilli-brocoli.jpg',
+    minutos: 15, dificultad: 'FACIL', coste: 'Económico',
+    etiqueta: 'Tengo Todo', completa: true,
+    calorias: 520, proteinas: 18, grasas: 20, carbohidratos: 64,
+    ingredientes: [
+      { nombre: 'Pasta Fusilli', cantidad: '200g', enDespensa: true },
+      { nombre: 'Brócoli', cantidad: '1 unidad', enDespensa: true },
+      { nombre: 'Queso', cantidad: '80g', enDespensa: true },
+    ],
+    pasos: ['Cocer la pasta con el brócoli troceado.', 'Mezclar con la salsa de queso caliente.'],
+    favorita: true,
+  },
+  {
+    id: 6, nombre: 'Ensalada Caprese',
+    descripcion: 'Tomate, mozzarella y albahaca con un buen aceite de oliva.',
+    foto: 'assets/fotos/caprese.jpg', fotoDetalle: 'assets/fotos/caprese.jpg',
+    minutos: 10, dificultad: 'MUY_FACIL', coste: 'Muy Barato',
+    etiqueta: '75% Match', completa: true,
+    calorias: 260, proteinas: 12, grasas: 18, carbohidratos: 6,
+    ingredientes: [
+      { nombre: 'Tomates', cantidad: '2 unidades', enDespensa: true },
+      { nombre: 'Mozzarella', cantidad: '125g', enDespensa: false },
+      { nombre: 'Albahaca Fresca', cantidad: '10g', enDespensa: true },
+    ],
+    pasos: ['Cortar tomate y mozzarella en rodajas.', 'Alternarlas en el plato y aliñar con aceite y albahaca.'],
+    favorita: true,
+  },
+  {
+    id: 7, nombre: 'Sopa de Verduras Express',
+    descripcion: 'Sopa reconfortante con las verduras que tengas a mano.',
+    foto: 'assets/fotos/sopa-verduras.jpg', fotoDetalle: 'assets/fotos/sopa-verduras.jpg',
+    minutos: 25, dificultad: 'FACIL', coste: 'Económico',
+    etiqueta: 'Tengo Todo', completa: true,
+    calorias: 210, proteinas: 6, grasas: 5, carbohidratos: 30,
+    ingredientes: [
+      { nombre: 'Verduras variadas', cantidad: '500g', enDespensa: true },
+      { nombre: 'Caldo', cantidad: '1 l', enDespensa: true },
+    ],
+    pasos: ['Trocear las verduras.', 'Cocerlas en el caldo 20 min.'],
+    favorita: true,
+  },
+  {
+    id: 8, nombre: 'Fajitas de Pollo Express',
+    descripcion: 'Tiras de pollo con pimientos y cebolla, listas para envolver.',
+    foto: 'assets/fotos/fajitas.jpg', fotoDetalle: 'assets/fotos/fajitas.jpg',
+    minutos: 15, dificultad: 'FACIL', coste: 'Económico',
+    etiqueta: 'Tengo Todo', completa: true,
+    calorias: 430, proteinas: 30, grasas: 14, carbohidratos: 40,
+    ingredientes: [
+      { nombre: 'Pechuga de Pollo', cantidad: '300g', enDespensa: true },
+      { nombre: 'Pimiento', cantidad: '1 unidad', enDespensa: true },
+      { nombre: 'Cebolla', cantidad: '1 unidad', enDespensa: true },
+    ],
+    pasos: ['Saltear el pollo en tiras.', 'Añadir pimiento y cebolla y servir en tortillas.'],
+    favorita: false,
+  },
+  {
+    id: 9, nombre: 'Shakshuka de 3 Ingredientes',
+    descripcion: 'Huevos escalfados en salsa de tomate especiada.',
+    foto: 'assets/fotos/shakshuka.jpg', fotoDetalle: 'assets/fotos/shakshuka.jpg',
+    minutos: 12, dificultad: 'FACIL', coste: 'Muy Barato',
+    etiqueta: 'Tengo Todo', completa: true,
+    calorias: 320, proteinas: 18, grasas: 20, carbohidratos: 14,
+    ingredientes: [
+      { nombre: 'Huevos', cantidad: '3 unidades', enDespensa: true },
+      { nombre: 'Tomate triturado', cantidad: '400g', enDespensa: true },
+      { nombre: 'Pimiento', cantidad: '1 unidad', enDespensa: true },
+    ],
+    pasos: ['Hacer una salsa con el tomate y el pimiento.', 'Cascar los huevos encima y tapar 5 min.'],
+    favorita: false,
+  },
+];

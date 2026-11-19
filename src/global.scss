@@ -1,37 +1,234 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* ── Fuentes (al principio del fichero) ──────── */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/lora/600.css';
+@import '@fontsource/lora/700.css';
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+/* ── Estilos de Ionic (los que trae el proyecto) ── */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+/* El Figma solo tiene modo claro, así que no cargamos la paleta oscura */
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+/* ── Estilos generales de SmartChef (al final) ── */
+h1, h2, h3, ion-title, .titulo-serif {
+  font-family: var(--app-fuente-titulos);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+ion-toolbar {
+  --background: var(--ion-background-color);   /* la barra, del color del fondo */
+  --border-width: 0;                            /* sin línea debajo */
+}
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Botones: sin mayúsculas, redondeados y altos */
+ion-button {
+  --border-radius: 14px;
+  --box-shadow: none;
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0;
+  min-height: 50px;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Botón secundario crema (Ya tengo cuenta, Omitir, Atrás…) */
+ion-button.crema {
+  --background: var(--app-crema);
+  --background-activated: var(--app-borde);
+  --color: var(--ion-text-color);
+}
+
+/* Tarjetas: blancas, redondeadas, borde fino y sombra suave */
+ion-card {
+  --background: var(--app-superficie);
+  border-radius: var(--app-radio);
+  border: 1px solid var(--app-borde);
+  box-shadow: var(--app-sombra);
+  margin: 0;
+}
+
+/* Buscador: blanco con borde fino */
+ion-searchbar {
+  --background: var(--app-superficie);
+  --border-radius: 14px;
+  --box-shadow: 0 0 0 1px var(--app-borde);
+  --placeholder-color: var(--app-gris);
+  --placeholder-opacity: 1;
+}
+
+/* El Figma no usa barras superiores: dejamos sitio para la hora y la batería del móvil */
+ion-content::part(scroll) {
+  padding-top: var(--ion-safe-area-top, 0);
+}
+
+/* ── Piezas que se repiten en muchas pantallas ── */
+
+/* Contenedor con el margen lateral de todas las pantallas */
+.contenido {
+  padding: 4px 20px 32px;
+}
+
+/* Cabecera grande con flecha atrás: "← Lista de Compras" */
+.cabecera {
+  padding: 8px 20px 4px;
+
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  h1 { margin: 0; font-size: 26px; }
+  p  { margin: 6px 0 0; color: var(--ion-color-medium); font-size: 14px; }
+
+  ion-back-button {
+    --color: var(--ion-text-color);
+    --icon-font-size: 22px;
+    --padding-start: 0;
+    --padding-end: 0;
+    min-width: 28px;
+  }
+}
+
+/* Títulos de grupo en mayúsculas pequeñas (NOMBRE DEL INGREDIENTE…) */
+.titulo-grupo {
+  margin: 20px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+
+/* Campos blancos con borde, como en el Figma */
+ion-input.campo, ion-textarea.campo, ion-select.campo {
+  --background: var(--app-superficie);
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --placeholder-color: var(--app-gris);
+  --placeholder-opacity: 1;
+  border: 1px solid var(--app-borde);
+  border-radius: 12px;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+ion-select.campo {
+  padding: 0 14px;
+}
+
+/* Chips en forma de píldora: crema; el activo, terracota */
+ion-chip.pildora {
+  --background: var(--app-crema);
+  --color: var(--ion-text-color);
+  margin: 0;
+  height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--app-borde);
+}
+
+ion-chip.pildora.activo {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+  border-color: transparent;
+}
+
+.pildoras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Etiqueta pequeña en mayúsculas (90% INGREDIENTES LISTOS) */
+.etiqueta {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--ion-color-secondary);
+  background: var(--app-verde-suave);
+
+  &.roja {
+    color: var(--ion-color-danger);
+    background: var(--app-rojo-suave);
+  }
+}
+
+/* Botón cuadrado pequeño (lápiz, papelera, − y +) */
+.boton-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--app-crema);
+  color: var(--ion-text-color);
+  font-size: 16px;
+  cursor: pointer;
+
+  &.rojo { color: var(--ion-color-danger); background: var(--app-rojo-suave); }
+}
+
+/* Contador "− 2 +" */
+.contador {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 6px;
+  border-radius: 10px;
+  background: var(--app-crema);
+  font-weight: 700;
+
+  button {
+    background: none;
+    border: 0;
+    font-size: 18px;
+    color: var(--ion-text-color);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* Zona de botones fija abajo (Guardar, Registrar…) */
+.botonera {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px 20px;
+  background: var(--ion-background-color);
+  border-top: 1px solid var(--app-borde);
+
+  ion-button { margin: 0; }
+}
+
+/* Tarjetas que entran escalonadas (paso 23) */
+.entrada {
+  animation: aparecer 0.4s ease-out both;
+  animation-delay: calc(var(--orden, 0) * 60ms);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada { animation: none; }
+}

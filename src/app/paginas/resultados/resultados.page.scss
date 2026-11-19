@@ -1,0 +1,9 @@
+.cabecera { padding-top: 12px; }
+.contenido { padding-top: 12px; }
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}

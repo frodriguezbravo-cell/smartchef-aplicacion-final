@@ -1,0 +1,82 @@
+<ion-content [fullscreen]="true">
+  @if (receta; as r) {
+    <!-- Aviso de colección (solo si la receta está guardada en una) -->
+    @if (r.guardadaEn) {
+      <div class="guardada">
+        <ion-icon name="bookmark-outline"></ion-icon> Receta guardada en la colección "{{ r.guardadaEn }}"
+      </div>
+    }
+
+    <!-- Foto con botones encima -->
+    <div class="portada">
+      <img [src]="r.fotoDetalle" [alt]="r.nombre" />
+      <ion-back-button class="redondo atras" defaultHref="/app/buscar" text="" icon="arrow-back"></ion-back-button>
+      <div class="acciones">
+        <button class="redondo rojo" aria-label="Eliminar receta"><ion-icon name="trash-outline"></ion-icon></button>
+        <button class="redondo rojo" aria-label="Favorita" (click)="cambiarFavorita(r)">
+          <ion-icon [name]="r.favorita ? 'heart' : 'heart-outline'"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="contenido">
+      <div class="chips">
+        @if (r.valoracion) {
+          <span class="etiqueta roja">Favorito</span>
+          <span class="estrellas">★ {{ r.valoracion }} ({{ r.votos }} v.)</span>
+        } @else {
+          <span class="etiqueta" [class.roja]="!r.completa">{{ r.etiqueta }}</span>
+          <span class="coste">€ {{ r.coste }}</span>
+        }
+      </div>
+
+      <h1>{{ r.nombre }}</h1>
+      <p class="descripcion">{{ r.descripcion }}</p>
+
+      <!-- Información nutricional -->
+      <div class="nutricion">
+        <div><small>Calorías</small><strong>{{ r.calorias }} kcal</strong></div>
+        <div><small>Proteínas</small><strong>{{ r.proteinas }}g</strong></div>
+        <div><small>Grasas</small><strong>{{ r.grasas }}g</strong></div>
+        <div><small>Carbohidr.</small><strong>{{ r.carbohidratos }}g</strong></div>
+      </div>
+
+      <div class="porciones">
+        <strong>Porciones de Receta</strong>
+        <div class="contador">
+          <button (click)="menos()" aria-label="Menos raciones"><ion-icon name="remove"></ion-icon></button>
+          {{ raciones }} raciones
+          <button (click)="mas()" aria-label="Más raciones"><ion-icon name="add"></ion-icon></button>
+        </div>
+      </div>
+
+      <h2>Ingredientes Necesarios</h2>
+      @for (ing of r.ingredientes; track ing.nombre) {
+        <div class="ingrediente">
+          <ion-icon [name]="ing.enDespensa ? 'checkmark' : 'alert-circle-outline'"
+                    [class.falta]="!ing.enDespensa"></ion-icon>
+          <span class="nombre">{{ ing.nombre }}</span>
+          @if (ing.enDespensa) {
+            <span class="etiqueta">En despensa</span>
+          }
+          <strong>{{ ing.cantidad }}</strong>
+        </div>
+      }
+
+      <h2>Pasos de Elaboración</h2>
+      <ol class="pasos">
+        @for (paso of r.pasos; track $index) {
+          <li><span>{{ $index + 1 }}</span><p>{{ paso }}</p></li>
+        }
+      </ol>
+
+      <ion-button expand="block" routerLink="/app/despensa/lista-compra">
+        Añadir faltantes a Lista de Compra <ion-icon slot="end" name="cart-outline"></ion-icon>
+      </ion-button>
+    </div>
+  } @else {
+    <app-estado-vacio titulo="Receta no encontrada" texto="Puede que se haya eliminado.">
+      <ion-button fill="outline" routerLink="/app/buscar" routerDirection="back">Volver al buscador</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>
