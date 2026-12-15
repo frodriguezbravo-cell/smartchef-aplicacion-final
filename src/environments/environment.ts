@@ -5,6 +5,7 @@
 export const environment = {
   production: false,
   apiUrl: '/api/v1', // relativa: pasará por el proxy de ionic serve
+  apiAntiguaUrl: '/api', // controladores sin v1 (listas de la compra y preferencias)
 };
 
 /*
