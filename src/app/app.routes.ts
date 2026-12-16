@@ -10,6 +10,8 @@ export const routes: Routes = [
     loadComponent: () => import('./paginas/onboarding/onboarding.page').then(m => m.OnboardingPage) },
   { path: 'registro',
     loadComponent: () => import('./paginas/registro/registro.page').then(m => m.RegistroPage) },
+  { path: 'login',
+    loadComponent: () => import('./paginas/login/login.page').then(m => m.LoginPage) },
 
   // ── Dentro del menú ───────────────────────────────────────────
   { path: 'app',

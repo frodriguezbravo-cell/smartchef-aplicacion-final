@@ -1,0 +1,30 @@
+<ion-content class="ion-padding">
+  <div class="pantalla">
+    <h1>Iniciar Sesión</h1>
+    <p class="subtitulo">Entra con tu cuenta para ver tu despensa y tus recetas.</p>
+
+    <p class="label">Correo Electrónico</p>
+    <ion-input class="campo" type="email" placeholder="tu@email.com" aria-label="Correo electrónico"
+               [(ngModel)]="datos.email"></ion-input>
+
+    <p class="label">Contraseña</p>
+    <ion-input class="campo" type="password" placeholder="Tu contraseña" aria-label="Contraseña"
+               [(ngModel)]="datos.password" (keyup.enter)="entrar()">
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+
+    @if (error()) {
+      <ion-note color="danger" class="error">{{ error() }}</ion-note>
+    }
+
+    <div class="botones">
+      <ion-button expand="block" (click)="entrar()"
+                  [disabled]="datos.email.trim() === '' || datos.password === '' || entrando()">
+        Entrar <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+      <ion-button expand="block" class="crema" routerLink="/registro">
+        Crear una cuenta
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
