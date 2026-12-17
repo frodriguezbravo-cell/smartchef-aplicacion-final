@@ -2,31 +2,39 @@
   <div class="pantalla">
     <h1>Buscador de Despensa</h1>
 
-    <ion-searchbar placeholder="Busca más ingredientes..." [(ngModel)]="busqueda"></ion-searchbar>
+    <ion-searchbar placeholder="Busca más ingredientes..." [(ngModel)]="busqueda"
+                   [debounce]="400" (ionInput)="cargarSugerencias()"></ion-searchbar>
 
     <p class="titulo">Seleccionados para cocinar</p>
     <div class="pildoras">
-      @for (s of seleccionados; track s) {
+      @for (s of seleccionados(); track s.id) {
         <ion-chip class="pildora activo" (click)="quitar(s)">
-          {{ s }} <ion-icon name="close"></ion-icon>
+          {{ s.nombre }} <ion-icon name="close"></ion-icon>
         </ion-chip>
       } @empty {
-        <p class="nada">Toca una sugerencia para añadirla.</p>
+        <p class="nada">Toca un ingrediente para añadirlo.</p>
       }
     </div>
 
-    <p class="titulo">Sugerencias de tu despensa</p>
+    <p class="titulo">Ingredientes</p>
+    @if (error()) {
+      <ion-note color="danger">{{ error() }}</ion-note>
+    }
     <div class="pildoras">
-      @for (s of sugerenciasVisibles; track s) {
+      @for (s of sugerenciasVisibles(); track s.id) {
         <ion-chip class="pildora" (click)="anadir(s)">
-          {{ s }} <ion-icon name="add"></ion-icon>
+          {{ s.nombre }} <ion-icon name="add"></ion-icon>
         </ion-chip>
+      } @empty {
+        @if (!error()) {
+          <p class="nada">No hay ingredientes con ese nombre.</p>
+        }
       }
     </div>
 
     <ion-button expand="block" class="buscar" routerLink="/app/buscar/resultados"
-                [disabled]="seleccionados.length === 0">
-      Buscar {{ seleccionados.length * 6 }} recetas <ion-icon slot="end" name="search-outline"></ion-icon>
+                [queryParams]="{ ids: ids() }" [disabled]="seleccionados().length === 0">
+      Buscar recetas <ion-icon slot="end" name="search-outline"></ion-icon>
     </ion-button>
   </div>
 </ion-content>
