@@ -12,17 +12,28 @@
       }
     </div>
 
-    @for (c of colecciones; track c.id) {
-      <ion-item class="coleccion" [routerLink]="['/app/buscar/colecciones', c.id]" [button]="true"
-                lines="none" [detail]="true">
-        <ion-thumbnail slot="start">
-          <img [src]="c.foto" [alt]="c.nombre" />
-        </ion-thumbnail>
-        <ion-label>
-          <h2>{{ c.nombre }}</h2>
-          <p>{{ c.total }} recetas guardadas</p>
-        </ion-label>
-      </ion-item>
+    @if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (error()) {
+      <app-estado-vacio icono="alert-circle-outline" [titulo]="error()">
+        <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+      </app-estado-vacio>
+    } @else {
+      @for (c of colecciones(); track c.id) {
+        <ion-item class="coleccion" [routerLink]="['/app/buscar/colecciones', c.id]" [button]="true"
+                  lines="none" [detail]="true">
+          <ion-thumbnail slot="start">
+            <img [src]="foto(c)" [alt]="c.nombre" />
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{ c.nombre }}</h2>
+            <p>{{ c.recetas.length }} recetas guardadas</p>
+          </ion-label>
+        </ion-item>
+      } @empty {
+        <app-estado-vacio icono="folder-open-outline" titulo="Aún no tienes colecciones"
+                          texto="Guarda una receta desde su ficha para crear la primera." />
+      }
     }
   </div>
 </ion-content>

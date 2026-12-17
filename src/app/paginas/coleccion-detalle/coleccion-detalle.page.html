@@ -2,28 +2,31 @@
   <div class="cabecera">
     <div class="fila">
       <ion-back-button defaultHref="/app/buscar/colecciones" text="" icon="arrow-back"></ion-back-button>
-      <h1>{{ coleccion?.nombre }}</h1>
+      <h1>{{ coleccion()?.nombre }}</h1>
     </div>
-    <p>Colección culinaria activa • {{ coleccion?.total }} Recetas</p>
+    <p>Colección culinaria activa • {{ coleccion()?.recetas?.length ?? 0 }} Recetas</p>
   </div>
 
   <div class="contenido">
-    @for (r of recetas; track r.id) {
-      <div class="receta">
-        <img [src]="r.foto" [alt]="r.nombre" />
-        <div class="datos">
-          <strong>{{ r.nombre }}</strong>
-          <p>⏱️ {{ r.minutos }} min • <app-chip-dificultad [dificultad]="r.dificultad" /></p>
+    @if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (coleccion(); as c) {
+      @for (r of c.recetas; track r.id) {
+        <div class="receta">
+          <img [src]="r.imagenUrl ?? 'assets/fotos/ensalada.jpg'" [alt]="r.titulo" />
+          <div class="datos">
+            <strong>{{ r.titulo }}</strong>
+            <p>⏱️ {{ r.tiempoTotalMin ?? '—' }} min • <app-chip-dificultad [dificultad]="r.dificultad" /></p>
+          </div>
+          <a class="boton-mini" [routerLink]="['/app/buscar/receta', r.id]" aria-label="Abrir receta">
+            <ion-icon name="open-outline"></ion-icon>
+          </a>
         </div>
-        <a class="boton-mini" [routerLink]="['/app/buscar/receta', r.id]" aria-label="Abrir receta">
-          <ion-icon name="open-outline"></ion-icon>
-        </a>
-        <button class="boton-mini rojo" (click)="quitar(r)" aria-label="Quitar de la colección">
-          <ion-icon name="close"></ion-icon>
-        </button>
-      </div>
-    } @empty {
-      <app-estado-vacio icono="folder-open-outline" titulo="Colección vacía" />
+      } @empty {
+        <app-estado-vacio icono="folder-open-outline" titulo="Colección vacía" />
+      }
+    } @else {
+      <app-estado-vacio icono="folder-open-outline" [titulo]="error() || 'Colección no encontrada'" />
     }
   </div>
 </ion-content>
