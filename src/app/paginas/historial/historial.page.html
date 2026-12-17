@@ -8,38 +8,49 @@
   </div>
 
   <div class="contenido">
-    <div class="semana">
-      @for (d of dias; track d.numero) {
-        <button [class.activo]="d.numero === diaElegido" (click)="diaElegido = d.numero">
-          <small>{{ d.letra }}</small>
-          <strong>{{ d.numero }}</strong>
-        </button>
-      }
+    <div class="cambiar-semana">
+      <ion-button fill="clear" size="small" (click)="cambiarSemana(-7)">‹ Anterior</ion-button>
+      <ion-button fill="clear" size="small" (click)="cambiarSemana(7)">Siguiente ›</ion-button>
     </div>
 
-    <div class="consumo">
-      <div>
-        <small>Consumo diario sugerido</small>
-        <strong>1.850 kcal del menú semanal</strong>
+    @if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (semana(); as s) {
+      <div class="semana">
+        @for (d of s.dias; track d.fecha) {
+          <button [class.activo]="d.fecha === diaElegido" (click)="diaElegido = d.fecha">
+            <small>{{ letra(d.fecha) }}</small>
+            <strong>{{ numero(d.fecha) }}</strong>
+          </button>
+        }
       </div>
-      <ion-icon name="pie-chart-outline"></ion-icon>
-    </div>
 
-    <p class="titulo-grupo">Comidas registradas (hoy)</p>
+      <div class="consumo">
+        <div>
+          <small>Consumo de la semana</small>
+          <strong>{{ s.caloriasTotales }} kcal registradas</strong>
+        </div>
+        <ion-icon name="pie-chart-outline"></ion-icon>
+      </div>
 
-    @if (diaElegido === 14) {
-      @for (c of comidas; track c.id) {
-        <a class="comida" [routerLink]="c.recetaId ? ['/app/historial/receta', c.recetaId] : null">
-          <span class="emoji">{{ c.emoji }}</span>
+      <p class="titulo-grupo">Comidas registradas ({{ dia()?.calorias ?? 0 }} kcal)</p>
+
+      @for (c of dia()?.comidas ?? []; track c.id) {
+        <a class="comida" [routerLink]="c.receta ? ['/app/historial/receta', c.receta.id] : null">
+          <span class="emoji">{{ emoji(c.momento) }}</span>
           <div>
             <small>{{ c.momento }}</small>
-            <strong>{{ c.nombre }}</strong>
+            <strong>{{ c.receta?.titulo ?? c.descripcion }}</strong>
           </div>
-          <span class="kcal">{{ c.kcal }} kcal</span>
+          <span class="kcal">{{ c.calorias ?? '—' }} kcal</span>
         </a>
+      } @empty {
+        <app-estado-vacio icono="book-outline" titulo="Sin comidas" texto="No registraste nada este día." />
       }
     } @else {
-      <app-estado-vacio icono="book-outline" titulo="Sin comidas" texto="No registraste nada este día." />
+      <app-estado-vacio icono="alert-circle-outline" [titulo]="error()">
+        <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+      </app-estado-vacio>
     }
 
     <ion-button expand="block" class="crema" routerLink="/registrar-comida">
