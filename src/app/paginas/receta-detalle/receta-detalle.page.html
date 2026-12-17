@@ -1,41 +1,32 @@
 <ion-content [fullscreen]="true">
-  @if (receta; as r) {
-    @if (r.guardadaEn) {
-      <div class="guardada">
-        <ion-icon name="bookmark-outline"></ion-icon> Receta guardada en la colección "{{ r.guardadaEn }}"
-      </div>
-    }
-
+  @if (cargando()) {
+    <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else if (receta(); as r) {
     <div class="portada">
-      <img [src]="r.fotoDetalle" [alt]="r.nombre" />
+      <img [src]="foto(r)" [alt]="r.titulo" />
       <ion-back-button class="redondo atras" defaultHref="/app/buscar" text="" icon="arrow-back"></ion-back-button>
       <div class="acciones">
         <button class="redondo rojo" aria-label="Eliminar receta"><ion-icon name="trash-outline"></ion-icon></button>
-        <button class="redondo rojo" aria-label="Favorita" (click)="cambiarFavorita(r)">
-          <ion-icon [name]="r.favorita ? 'heart' : 'heart-outline'"></ion-icon>
-        </button>
+        <button class="redondo rojo" aria-label="Favorita"><ion-icon name="heart-outline"></ion-icon></button>
       </div>
     </div>
 
     <div class="contenido">
       <div class="chips">
-        @if (r.valoracion) {
-          <span class="etiqueta roja">Favorito</span>
-          <span class="estrellas">★ {{ r.valoracion }} ({{ r.votos }} v.)</span>
-        } @else {
-          <span class="etiqueta" [class.roja]="!r.completa">{{ r.etiqueta }}</span>
-          <span class="coste">€ {{ r.coste }}</span>
+        <span class="etiqueta">{{ r.tipoPlato }}</span>
+        @if (r.costePorRacion !== null) {
+          <span class="coste">€ {{ r.costePorRacion | number: '1.2-2' }} / ración</span>
         }
       </div>
 
-      <h1>{{ r.nombre }}</h1>
+      <h1>{{ r.titulo }}</h1>
       <p class="descripcion">{{ r.descripcion }}</p>
 
       <div class="nutricion">
-        <div><small>Calorías</small><strong>{{ r.calorias }} kcal</strong></div>
-        <div><small>Proteínas</small><strong>{{ r.proteinas }}g</strong></div>
-        <div><small>Grasas</small><strong>{{ r.grasas }}g</strong></div>
-        <div><small>Carbohidr.</small><strong>{{ r.carbohidratos }}g</strong></div>
+        <div><small>Calorías</small><strong>{{ r.caloriasPorRacion ?? '—' }} kcal</strong></div>
+        <div><small>Tiempo</small><strong>{{ r.tiempoTotalMin ?? '—' }} min</strong></div>
+        <div><small>Dificultad</small><strong>{{ r.dificultad }}</strong></div>
+        <div><small>Cocina</small><strong>{{ r.tipoCocina ?? '—' }}</strong></div>
       </div>
 
       <div class="porciones">
@@ -48,22 +39,21 @@
       </div>
 
       <h2>Ingredientes Necesarios</h2>
-      @for (ing of r.ingredientes; track ing.nombre) {
+      @for (ing of r.ingredientes; track ing.idIngrediente) {
         <div class="ingrediente">
-          <ion-icon [name]="ing.enDespensa ? 'checkmark' : 'alert-circle-outline'"
-                    [class.falta]="!ing.enDespensa"></ion-icon>
-          <span class="nombre">{{ ing.nombre }}</span>
-          @if (ing.enDespensa) {
-            <span class="etiqueta">En despensa</span>
+          <ion-icon name="checkmark"></ion-icon>
+          <span class="nombre">{{ ing.ingrediente }}</span>
+          @if (ing.opcional) {
+            <span class="etiqueta">Opcional</span>
           }
-          <strong>{{ ing.cantidad }}</strong>
+          <strong>{{ ing.cantidad * raciones / r.raciones | number: '1.0-1' }} {{ ing.unidad }}</strong>
         </div>
       }
 
       <h2>Pasos de Elaboración</h2>
       <ol class="pasos">
-        @for (paso of r.pasos; track $index) {
-          <li><span>{{ $index + 1 }}</span><p>{{ paso }}</p></li>
+        @for (paso of r.pasos; track paso.numero) {
+          <li><span>{{ paso.numero }}</span><p>{{ paso.descripcion }}</p></li>
         }
       </ol>
 
@@ -72,7 +62,7 @@
       </ion-button>
     </div>
   } @else {
-    <app-estado-vacio titulo="Receta no encontrada" texto="Puede que se haya eliminado.">
+    <app-estado-vacio [titulo]="error()" texto="Puede que se haya eliminado.">
       <ion-button fill="outline" routerLink="/app/buscar" routerDirection="back">Volver al buscador</ion-button>
     </app-estado-vacio>
   }
