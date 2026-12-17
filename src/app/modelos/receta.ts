@@ -2,7 +2,7 @@ export type Dificultad = 'MUY_FACIL' | 'FACIL' | 'MEDIA' | 'DIFICIL';
 
 export interface IngredienteReceta {
   nombre: string;
-  cantidad: string;          // '400g', '2 dientes'…
+  cantidad: string;
   enDespensa: boolean;
 }
 
@@ -10,13 +10,13 @@ export interface Receta {
   id: number;
   nombre: string;
   descripcion: string;
-  foto: string;              // foto de las tarjetas
-  fotoDetalle: string;       // foto grande de la ficha
+  foto: string;
+  fotoDetalle: string;
   minutos: number;
   dificultad: Dificultad;
-  coste: string;             // 'Barato', 'Económico', 'Muy Barato'
-  etiqueta: string;          // '90% Match', 'Tienes todo en la despensa'…
-  completa: boolean;         // true = tienes todo (etiqueta verde) · false = falta algo (roja)
+  coste: string;
+  etiqueta: string;
+  completa: boolean;
   calorias: number;
   proteinas: number;
   grasas: number;
@@ -24,24 +24,17 @@ export interface Receta {
   ingredientes: IngredienteReceta[];
   pasos: string[];
   favorita: boolean;
-  valoracion?: number;       // ★ 4.9
+  valoracion?: number;
   votos?: number;
-  guardadaEn?: string;       // nombre de la colección donde está guardada
+  guardadaEn?: string;
 }
 
-// ─────────────────────────────────────────────────────────────────
-//  Entrega 2 · Interfaces copiadas del JSON de la API
-//  (Receta, IngredienteReceta… de arriba son los datos de la entrega 1
-//   y se quitarán cuando todas las páginas usen la API)
-// ─────────────────────────────────────────────────────────────────
-
-/** Tarjeta de receta: GET /api/v1/recetas (RecetaTarjetaDto) */
 export interface RecetaTarjeta {
   id: number;
   titulo: string;
   slug: string;
   imagenUrl: string | null;
-  dificultad: string;          // 'MUY_FACIL', 'FACIL', 'MEDIA', 'DIFICIL'
+  dificultad: string;
   tiempoTotalMin: number | null;
   raciones: number;
   retirada: boolean;
@@ -82,7 +75,6 @@ export interface FotoDato {
   url: string;
 }
 
-/** Ficha completa: GET /api/v1/recetas/{id} (RecetaCompletaDto) */
 export interface RecetaDetalle {
   id: number;
   titulo: string;
@@ -108,7 +100,6 @@ export interface RecetaDetalle {
   fotos: FotoDato[];
 }
 
-/** Lo que se envía en POST y PUT /api/v1/recetas (RecetaPeticion) */
 export interface IngredienteRecetaRequest {
   idIngrediente: number;
   cantidad: number;
@@ -139,7 +130,6 @@ export interface RecetaRequest {
   pasos: PasoRecetaRequest[];
 }
 
-/** Lo que se envía en POST /api/v1/recetas/buscar-por-ingredientes */
 export interface BuscarPorIngredientesRequest {
   idsIngredientes: number[];
   vegetariana?: boolean;
@@ -148,7 +138,6 @@ export interface BuscarPorIngredientesRequest {
   economica?: boolean;
 }
 
-/** Lo que llega de buscar-por-ingredientes (CoincidenciaDto) */
 export interface Coincidencia {
   receta: RecetaTarjeta;
   porcentaje: number;

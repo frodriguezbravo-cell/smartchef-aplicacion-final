@@ -4,7 +4,7 @@
 
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  &::after {                                   /* degradado oscuro abajo para que se lea la marca */
+  &::after {
     content: '';
     position: absolute;
     inset: 0;

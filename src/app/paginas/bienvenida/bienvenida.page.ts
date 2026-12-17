@@ -11,7 +11,6 @@ import { AuthService } from '../../servicios/auth.service';
 })
 export class BienvenidaPage {
   constructor() {
-    // Si ya hay sesión (token guardado), no hace falta pasar por la bienvenida
     if (inject(AuthService).logueado()) {
       inject(Router).navigateByUrl('/app/inicio', { replaceUrl: true });
     }

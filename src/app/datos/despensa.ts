@@ -25,5 +25,4 @@ export const LISTA_COMPRA: ItemCompra[] = [
   { id: 3, nombre: 'Pechuga de Pollo', categoria: 'Carnicería', cantidad: 1, comprado: false },
 ];
 
-// Lo que sugiere el buscador a partir de la despensa
 export const SUGERENCIAS = ['Albahaca', 'Cebolla', 'Pasta', 'Ajo', 'Arroz', 'Pimiento', 'Queso'];

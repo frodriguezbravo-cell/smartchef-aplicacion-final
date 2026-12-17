@@ -11,6 +11,6 @@ import { AuthService } from '../../servicios/auth.service';
   imports: [IonContent, IonIcon, IonItem, IonLabel, IonThumbnail, RouterLink],
 })
 export class ColeccionesPage {
-  authService = inject(AuthService);   // público para usarlo en la plantilla
+  authService = inject(AuthService);
   colecciones = COLECCIONES;
 }

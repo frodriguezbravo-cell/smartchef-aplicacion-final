@@ -18,7 +18,6 @@ export class DespensaPage {
     this.ingredientes = this.ingredientes.filter(x => x.id !== i.id);
   }
 
-  // Los que caducan pronto salen en rojo
   esUrgente(i: IngredienteDespensa): boolean {
     return i.vence.includes('mañana') || i.vence.includes('días');
   }

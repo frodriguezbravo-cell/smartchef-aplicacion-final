@@ -15,7 +15,6 @@ export class BuscarPage {
   seleccionados = ['Pollo', 'Tomate'];
   sugerencias = SUGERENCIAS;
 
-  // Las sugerencias que no están elegidas y coinciden con lo que se escribe
   get sugerenciasVisibles(): string[] {
     const texto = this.busqueda.toLowerCase();
     return this.sugerencias.filter(s =>

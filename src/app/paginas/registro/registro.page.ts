@@ -23,16 +23,15 @@ export class RegistroPage {
   preferencias = ['Sin Gluten', 'Vegetariano', 'Económico'];
   elegidas = ['Sin Gluten'];
 
-  // Receta 4: el formulario es un objeto con la forma de lo que pide la API
   datos: RegistroRequest = { nombre: '', username: '', email: '', password: '' };
   error = signal('');
   guardando = signal(false);
 
   cambiar(p: string) {
     if (this.elegidas.includes(p)) {
-      this.elegidas = this.elegidas.filter(e => e !== p);   // la quitamos
+      this.elegidas = this.elegidas.filter(e => e !== p);
     } else {
-      this.elegidas = [...this.elegidas, p];                 // la añadimos
+      this.elegidas = [...this.elegidas, p];
     }
   }
 
@@ -47,7 +46,6 @@ export class RegistroPage {
       },
       error: err => {
         this.guardando.set(false);
-        // el mensaje de nuestro ManejadorErrores: «Ya hay una cuenta con el email…»
         this.error.set(err.error?.detail ?? 'No se ha podido crear la cuenta');
       },
     });

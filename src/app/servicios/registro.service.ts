@@ -7,14 +7,12 @@ import { RegistroDato, RegistroRequest, Semana } from '../modelos/registro';
 @Service()
 export class RegistroService {
   private http = inject(HttpClient);
-  private url = `${environment.apiUrl}/registros`;   // → /api/v1/registros
+  private url = `${environment.apiUrl}/registros`;
 
-  /** POST /registros: registrar lo cocinado */
   crear(datos: RegistroRequest): Observable<RegistroDato> {
     return this.http.post<RegistroDato>(this.url, datos);
   }
 
-  /** GET /registros/semana?fecha=2026-12-15 (sin fecha: la semana actual) */
   semana(fecha: string): Observable<Semana> {
     let params = new HttpParams();
     if (fecha) {

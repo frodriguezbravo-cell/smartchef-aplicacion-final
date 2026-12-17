@@ -8,7 +8,6 @@
   </div>
 
   <div class="contenido">
-    <!-- Semana -->
     <div class="semana">
       @for (d of dias; track d.numero) {
         <button [class.activo]="d.numero === diaElegido" (click)="diaElegido = d.numero">

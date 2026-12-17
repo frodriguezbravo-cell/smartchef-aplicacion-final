@@ -11,7 +11,6 @@ import { AuthService } from '../../servicios/auth.service';
 })
 export class TabsPage {
   constructor() {
-    // Todas las pantallas con menú están dentro de /app: sin sesión, al login
     if (!inject(AuthService).logueado()) {
       inject(Router).navigateByUrl('/login', { replaceUrl: true });
     }

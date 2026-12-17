@@ -12,7 +12,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
   imports: [IonContent, IonBackButton, IonIcon, IonButton, RouterLink, IonRouterLink, EstadoVacioComponent],
 })
 export class RecetaDetallePage {
-  id = input<string>();                          // recibe el ":id" de la dirección
+  id = input<string>();
   raciones = 2;
 
   get receta(): Receta | undefined {

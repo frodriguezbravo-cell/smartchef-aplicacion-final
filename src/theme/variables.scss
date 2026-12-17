@@ -1,21 +1,13 @@
-// Paleta de SmartChef (sacada del Figma)
-//   primary   · Terracota  #D34E36  → botones, pestaña activa, chips activos
-//   secondary · Albahaca   #4E7966  → mensajes positivos, "Guardar en despensa"
-//   texto     · Cacao      #2A1D20
-//   fondo     · Crema      #FDFBF7
 
 :root {
-  /* ── Tipografía ─────────────────────────────── */
-  --ion-font-family: 'Inter', system-ui, sans-serif;          /* textos */
-  --app-fuente-titulos: 'Lora', Georgia, serif;               /* títulos (variable nuestra) */
+  --ion-font-family: 'Inter', system-ui, sans-serif;
+  --app-fuente-titulos: 'Lora', Georgia, serif;
 
-  /* ── Fondo y texto ──────────────────────────── */
   --ion-background-color: #fdfbf7;
   --ion-background-color-rgb: 253, 251, 247;
   --ion-text-color: #2a1d20;
   --ion-text-color-rgb: 42, 29, 32;
 
-  /* ── Colores con nombre ─────────────────────── */
   --ion-color-primary: #d34e36;
   --ion-color-primary-rgb: 211, 78, 54;
   --ion-color-primary-contrast: #ffffff;
@@ -65,13 +57,12 @@
   --ion-color-medium-shade: #574c4e;
   --ion-color-medium-tint: #73676a;
 
-  /* ── Variables propias de SmartChef ─────────── */
-  --app-superficie: #ffffff;                 /* fondo de tarjetas y campos */
-  --app-borde: #efece6;                      /* líneas finas */
-  --app-crema: #f5f2ea;                      /* chips y botones secundarios */
-  --app-gris: #998e90;                       /* textos pequeños y apagados */
-  --app-verde-suave: #e8efea;                /* fondo de mensajes positivos */
-  --app-rojo-suave: #fff5f5;                 /* fondo de avisos */
-  --app-radio: 16px;                         /* redondeo de tarjetas */
+  --app-superficie: #ffffff;
+  --app-borde: #efece6;
+  --app-crema: #f5f2ea;
+  --app-gris: #998e90;
+  --app-verde-suave: #e8efea;
+  --app-rojo-suave: #fff5f5;
+  --app-radio: 16px;
   --app-sombra: 0 1px 2px rgba(42, 29, 32, .04), 0 4px 14px rgba(42, 29, 32, .05);
 }

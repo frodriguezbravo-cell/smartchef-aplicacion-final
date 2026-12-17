@@ -13,6 +13,6 @@ bootstrapApplication(AppComponent, {
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular({ mode: 'ios', backButtonText: '' }),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
-    provideHttpClient(withInterceptors([tokenInterceptor])), // peticiones a la API + token
+    provideHttpClient(withInterceptors([tokenInterceptor])),
   ],
 });

@@ -14,5 +14,5 @@ import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta
 })
 export class InicioPage {
   usuario = USUARIO;
-  sugerida = RECETAS.find(r => r.id === 3)!;   // la ! indica que sabemos que existe
+  sugerida = RECETAS.find(r => r.id === 3)!;
 }

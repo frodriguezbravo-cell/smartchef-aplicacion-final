@@ -16,7 +16,6 @@ export class ResultadosPage {
   filtros = ['Con Pollo', 'Con Tomate', 'Fácil'];
   soloFaciles = false;
 
-  // De momento solo funciona el filtro "Fácil"; los otros vienen de la búsqueda
   cambiarFiltro(f: string) {
     if (f === 'Fácil') this.soloFaciles = !this.soloFaciles;
   }

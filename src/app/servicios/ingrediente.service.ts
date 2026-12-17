@@ -8,9 +8,8 @@ import { IngredienteDato } from '../modelos/ingrediente';
 @Service()
 export class IngredienteService {
   private http = inject(HttpClient);
-  private url = `${environment.apiUrl}/ingredientes`;   // → /api/v1/ingredientes
+  private url = `${environment.apiUrl}/ingredientes`;
 
-  /** GET /ingredientes?texto=…&pagina=…&tamano=20 (paginado: se lee p.contenido) */
   buscar(texto: string, pagina: number): Observable<Pagina<IngredienteDato>> {
     let params = new HttpParams()
       .set('pagina', pagina)

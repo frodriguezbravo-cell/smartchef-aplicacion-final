@@ -18,8 +18,8 @@ export class LoginPage {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  datos: LoginRequest = { email: '', password: '' };   // lo rellena el usuario con ngModel
-  error = signal('');                                    // se cambia dentro del subscribe → signal
+  datos: LoginRequest = { email: '', password: '' };
+  error = signal('');
   entrando = signal(false);
 
   entrar() {
@@ -29,7 +29,7 @@ export class LoginPage {
       next: respuesta => {
         this.authService.guardarToken(respuesta.token);
         this.entrando.set(false);
-        this.router.navigateByUrl('/app/inicio', { replaceUrl: true });   // «atrás» no vuelve al login
+        this.router.navigateByUrl('/app/inicio', { replaceUrl: true });
       },
       error: () => {
         this.entrando.set(false);

@@ -7,14 +7,12 @@ import { DespensaRequest, LineaDespensa } from '../modelos/despensa';
 @Service()
 export class DespensaService {
   private http = inject(HttpClient);
-  private url = `${environment.apiUrl}/despensa`;   // → /api/v1/despensa
+  private url = `${environment.apiUrl}/despensa`;
 
-  /** GET /despensa (la API sabe de quién es por el token) */
   listar(): Observable<LineaDespensa[]> {
     return this.http.get<LineaDespensa[]>(this.url);
   }
 
-  /** PUT /despensa/{ingredienteId}: añade o cambia la cantidad (0 = quitar) */
   guardar(idIngrediente: number, datos: DespensaRequest): Observable<LineaDespensa | null> {
     return this.http.put<LineaDespensa | null>(`${this.url}/${idIngrediente}`, datos);
   }

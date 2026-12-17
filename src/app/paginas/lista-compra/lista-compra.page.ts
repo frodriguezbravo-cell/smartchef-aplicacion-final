@@ -16,7 +16,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 export class ListaCompraPage {
   categorias = CATEGORIAS;
   items = LISTA_COMPRA;
-  nuevo = '';                                      // lo que se escribe en "Añadir ingrediente"
+  nuevo = '';
 
   itemsDe(categoria: string): ItemCompra[] {
     return this.items.filter(i => i.categoria === categoria);

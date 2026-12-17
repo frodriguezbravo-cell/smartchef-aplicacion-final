@@ -16,7 +16,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 })
 export class ColeccionDetallePage {
   id = input<string>();
-  quitadas: number[] = [];                    // recetas que el usuario ha quitado con la ✕
+  quitadas: number[] = [];
 
   get coleccion(): Coleccion | undefined {
     return COLECCIONES.find(c => c.id === Number(this.id()));

@@ -11,8 +11,8 @@ export interface Coleccion {
   id: number;
   nombre: string;
   foto: string;
-  total: number;             // recetas guardadas
-  recetas: number[];         // ids de las recetas
+  total: number;
+  recetas: number[];
 }
 
 export interface Usuario {

@@ -1,7 +1,7 @@
 :host { display: block; }
 
 .foto {
-  aspect-ratio: 16 / 7;                      /* misma proporción que en el Figma */
+  aspect-ratio: 16 / 7;
   background: var(--app-borde);
 
   img { width: 100%; height: 100%; object-fit: cover; display: block; }

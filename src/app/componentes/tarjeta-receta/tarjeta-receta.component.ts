@@ -12,6 +12,6 @@ import { ChipDificultadComponent } from '../chip-dificultad/chip-dificultad.comp
 })
 export class TarjetaRecetaComponent {
   receta = input.required<Receta>();
-  ruta = input('/app/buscar/receta');      // dónde se abre la ficha (depende de la pestaña)
-  conCorazon = input(false);               // en Inicio sale el corazón en lugar del precio
+  ruta = input('/app/buscar/receta');
+  conCorazon = input(false);
 }

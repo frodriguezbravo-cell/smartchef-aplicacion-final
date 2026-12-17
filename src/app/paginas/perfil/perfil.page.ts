@@ -16,7 +16,6 @@ export class PerfilPage {
 
   usuario = USUARIO;
 
-  /** Borra el token y vuelve al login */
   salir() {
     this.authService.cerrarSesion();
     this.router.navigateByUrl('/login', { replaceUrl: true });

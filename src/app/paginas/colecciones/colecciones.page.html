@@ -5,7 +5,6 @@
         <h1>Mis Colecciones</h1>
         <p>Agrupa tus recetas según tu rutina</p>
       </div>
-      <!-- Crear recetas solo pueden CHEF y ADMIN (la API también lo comprueba) -->
       @if (authService.tieneRol('CHEF') || authService.tieneRol('ADMIN')) {
         <a class="cuadrado" routerLink="/crear-receta" aria-label="Crear receta">
           <ion-icon name="folder-open-outline"></ion-icon>

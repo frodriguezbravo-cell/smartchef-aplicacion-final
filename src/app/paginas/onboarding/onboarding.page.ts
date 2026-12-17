@@ -9,5 +9,5 @@ import { IonContent, IonButton, IonIcon, IonCard } from '@ionic/angular';
   imports: [IonContent, IonButton, IonIcon, IonCard, RouterLink],
 })
 export class OnboardingPage {
-  paso = 1;                                    // 1 = Añade tus ingredientes · 2 = Despensa e Historial
+  paso = 1;
 }

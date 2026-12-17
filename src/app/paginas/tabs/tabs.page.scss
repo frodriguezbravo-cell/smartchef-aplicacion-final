@@ -1,8 +1,8 @@
 ion-tab-bar {
-  --background: var(--app-superficie);       /* fondo blanco */
-  --border: 1px solid var(--app-borde);      /* línea fina arriba */
-  --color: var(--app-gris);                  /* pestañas normales */
-  --color-selected: var(--ion-color-primary);/* pestaña activa, terracota */
+  --background: var(--app-superficie);
+  --border: 1px solid var(--app-borde);
+  --color: var(--app-gris);
+  --color-selected: var(--ion-color-primary);
   height: 64px;
   padding-top: 4px;
 }

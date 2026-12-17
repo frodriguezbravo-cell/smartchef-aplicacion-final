@@ -13,7 +13,7 @@ import { RECETAS } from '../../datos/recetas';
             IonButton, IonSelect, IonSelectOption, IonSegment, IonSegmentButton, IonLabel, IonFooter],
 })
 export class RegistrarComidaPage {
-  origen = 'RECETA';                              // RECETA | MANUAL
+  origen = 'RECETA';
   momento = 'Almuerzo';
   receta = RECETAS[0];
   raciones = 2;

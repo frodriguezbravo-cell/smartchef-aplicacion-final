@@ -1,13 +1,11 @@
 <ion-content [fullscreen]="true">
   @if (receta; as r) {
-    <!-- Aviso de colección (solo si la receta está guardada en una) -->
     @if (r.guardadaEn) {
       <div class="guardada">
         <ion-icon name="bookmark-outline"></ion-icon> Receta guardada en la colección "{{ r.guardadaEn }}"
       </div>
     }
 
-    <!-- Foto con botones encima -->
     <div class="portada">
       <img [src]="r.fotoDetalle" [alt]="r.nombre" />
       <ion-back-button class="redondo atras" defaultHref="/app/buscar" text="" icon="arrow-back"></ion-back-button>
@@ -33,7 +31,6 @@
       <h1>{{ r.nombre }}</h1>
       <p class="descripcion">{{ r.descripcion }}</p>
 
-      <!-- Información nutricional -->
       <div class="nutricion">
         <div><small>Calorías</small><strong>{{ r.calorias }} kcal</strong></div>
         <div><small>Proteínas</small><strong>{{ r.proteinas }}g</strong></div>

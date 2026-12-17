@@ -1,4 +1,3 @@
-/** Lo que llega de GET /api/v1/ingredientes?texto=  (IngredienteCatalogoDto) */
 export interface IngredienteDato {
   id: number;
   nombre: string;

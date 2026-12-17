@@ -14,7 +14,7 @@ import { AvisoComponent } from '../../componentes/aviso/aviso.component';
             IonDatetime, IonDatetimeButton, IonModal, IonFooter, RouterLink, IonRouterLink, AvisoComponent],
 })
 export class IngredientePage {
-  id = input<string>();                         // un número o la palabra "nuevo"
+  id = input<string>();
   categorias = CATEGORIAS;
 
   get ingrediente(): IngredienteDespensa | undefined {

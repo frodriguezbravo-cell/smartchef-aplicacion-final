@@ -18,7 +18,6 @@ import {
 })
 export class AppComponent {
   constructor() {
-    // Registramos aquí todos los iconos para que cualquier página pueda usarlos
     addIcons({
       homeOutline, archiveOutline, searchOutline, bookOutline,
       arrowBack, arrowForward, checkmark, checkmarkCircle, star, starOutline, heart, heartOutline,
