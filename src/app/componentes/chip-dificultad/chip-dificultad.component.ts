@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { Dificultad } from '../../modelos/receta';
 
 @Component({
   selector: 'app-chip-dificultad',
@@ -7,5 +6,5 @@ import { Dificultad } from '../../modelos/receta';
   styleUrls: ['./chip-dificultad.component.scss'],
 })
 export class ChipDificultadComponent {
-  dificultad = input.required<Dificultad>();
+  dificultad = input.required<string>();
 }

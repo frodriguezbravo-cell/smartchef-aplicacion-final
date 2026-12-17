@@ -210,3 +210,9 @@ ion-chip.pildora.activo {
 @media (prefers-reduced-motion: reduce) {
   .entrada { animation: none; }
 }
+
+.cargando {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}

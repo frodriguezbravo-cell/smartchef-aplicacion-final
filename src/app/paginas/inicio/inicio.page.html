@@ -13,7 +13,38 @@
     <app-aviso routerLink="/app/despensa" titulo="2 ingredientes vencen pronto"
                texto="Tu pechuga de pollo y tomates expiran mañana." />
 
-    <h2>Sugerido para hoy</h2>
-    <app-tarjeta-receta [receta]="sugerida" ruta="/app/inicio/receta" [conCorazon]="true" />
+    <h2>Recetas para ti</h2>
+
+    <ion-searchbar placeholder="Buscar receta..." [(ngModel)]="texto"
+                   [debounce]="400" (ionInput)="cargar(true)"></ion-searchbar>
+
+    <div class="pildoras">
+      @for (d of dificultades; track d.codigo) {
+        <ion-chip class="pildora" [class.activo]="d.codigo === dificultad"
+                  (click)="elegirDificultad(d.codigo)">{{ d.nombre }}</ion-chip>
+      }
+    </div>
+
+    @if (error()) {
+      <ion-note color="danger">{{ error() }}</ion-note>
+    }
+
+    <div class="lista">
+      @for (r of recetas(); track r.id; let n = $index) {
+        <app-tarjeta-receta class="entrada" [style.--orden]="n" [receta]="r" ruta="/app/inicio/receta" />
+      } @empty {
+        @if (!cargando() && !error()) {
+          <app-estado-vacio icono="search-outline" titulo="Sin recetas" texto="Prueba con otro nombre o filtro." />
+        }
+      }
+    </div>
+
+    @if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    }
+
+    @if (hayMas() && !cargando()) {
+      <ion-button expand="block" fill="outline" class="mas" (click)="cargarMas()">Cargar más</ion-button>
+    }
   </div>
 </ion-content>

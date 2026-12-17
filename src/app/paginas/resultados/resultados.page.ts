@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { IonContent, IonChip, IonBackButton, IonButton } from '@ionic/angular';
-import { RECETAS } from '../../datos/recetas';
-import { Receta } from '../../modelos/receta';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { IonContent, IonChip, IonBackButton, IonButton, IonSpinner, IonNote } from '@ionic/angular';
+import { RecetaService } from '../../servicios/receta.service';
+import { BuscarPorIngredientesRequest, Coincidencia } from '../../modelos/receta';
 import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta-receta.component';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
 
@@ -9,18 +9,55 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
   selector: 'app-resultados',
   templateUrl: './resultados.page.html',
   styleUrls: ['./resultados.page.scss'],
-  imports: [IonContent, IonChip, IonBackButton, IonButton, TarjetaRecetaComponent, EstadoVacioComponent],
+  imports: [IonContent, IonChip, IonBackButton, IonButton, IonSpinner, IonNote,
+            TarjetaRecetaComponent, EstadoVacioComponent],
 })
-export class ResultadosPage {
-  recetas = RECETAS.filter(r => r.id === 1 || r.id === 2);
-  filtros = ['Con Pollo', 'Con Tomate', 'Fácil'];
-  soloFaciles = false;
+export class ResultadosPage implements OnInit {
+  private recetaService = inject(RecetaService);
 
-  cambiarFiltro(f: string) {
-    if (f === 'Fácil') this.soloFaciles = !this.soloFaciles;
+  ids = input<string>();
+
+  coincidencias = signal<Coincidencia[]>([]);
+  cargando = signal(false);
+  error = signal('');
+
+  vegetariana = false;
+  sinGluten = false;
+  rapida = false;
+  economica = false;
+
+  ngOnInit() {
+    this.buscar();
   }
 
-  get recetasVisibles(): Receta[] {
-    return this.recetas.filter(r => !this.soloFaciles || r.dificultad === 'FACIL' || r.dificultad === 'MUY_FACIL');
+  buscar() {
+    const ids = (this.ids() ?? '').split(',').filter(x => x !== '').map(Number);
+    const datos: BuscarPorIngredientesRequest = {
+      idsIngredientes: ids,
+      vegetariana: this.vegetariana,
+      sinGluten: this.sinGluten,
+      rapida: this.rapida,
+      economica: this.economica,
+    };
+    this.cargando.set(true);
+    this.error.set('');
+    this.recetaService.buscarPorIngredientes(datos).subscribe({
+      next: lista => {
+        this.coincidencias.set(lista);
+        this.cargando.set(false);
+      },
+      error: () => {
+        this.error.set('No se ha podido hacer la búsqueda');
+        this.cargando.set(false);
+      },
+    });
+  }
+
+  quitarFiltros() {
+    this.vegetariana = false;
+    this.sinGluten = false;
+    this.rapida = false;
+    this.economica = false;
+    this.buscar();
   }
 }

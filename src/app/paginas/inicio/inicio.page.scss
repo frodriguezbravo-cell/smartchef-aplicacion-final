@@ -22,3 +22,15 @@
 app-aviso { cursor: pointer; }
 
 h2 { margin: 28px 0 14px; font-size: 21px; }
+
+ion-searchbar { padding: 0; --icon-color: var(--app-gris); }
+.pildoras { margin: 12px 0 4px; }
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.mas { margin-top: 18px; }

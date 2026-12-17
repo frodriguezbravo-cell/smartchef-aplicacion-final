@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonCard, IonIcon } from '@ionic/angular';
-import { Receta } from '../../modelos/receta';
+import { RecetaTarjeta } from '../../modelos/receta';
 import { ChipDificultadComponent } from '../chip-dificultad/chip-dificultad.component';
 
 @Component({
@@ -11,7 +11,8 @@ import { ChipDificultadComponent } from '../chip-dificultad/chip-dificultad.comp
   imports: [IonCard, IonIcon, RouterLink, ChipDificultadComponent],
 })
 export class TarjetaRecetaComponent {
-  receta = input.required<Receta>();
+  receta = input.required<RecetaTarjeta>();
   ruta = input('/app/buscar/receta');
-  conCorazon = input(false);
+  etiqueta = input('');
+  completa = input(true);
 }

@@ -8,20 +8,31 @@
 
   <div class="contenido">
     <div class="pildoras">
-      @for (f of filtros; track f) {
-        <ion-chip class="pildora" [class.activo]="f === 'Fácil' && soloFaciles"
-                  (click)="cambiarFiltro(f)">{{ f }}</ion-chip>
-      }
+      <ion-chip class="pildora" [class.activo]="vegetariana"
+                (click)="vegetariana = !vegetariana; buscar()">Vegetariana</ion-chip>
+      <ion-chip class="pildora" [class.activo]="sinGluten"
+                (click)="sinGluten = !sinGluten; buscar()">Sin gluten</ion-chip>
+      <ion-chip class="pildora" [class.activo]="rapida"
+                (click)="rapida = !rapida; buscar()">Rápida</ion-chip>
+      <ion-chip class="pildora" [class.activo]="economica"
+                (click)="economica = !economica; buscar()">Económica</ion-chip>
     </div>
 
-    <div class="lista">
-      @for (r of recetasVisibles; track r.id; let n = $index) {
-        <app-tarjeta-receta class="entrada" [style.--orden]="n" [receta]="r" />
-      } @empty {
-        <app-estado-vacio icono="search-outline" titulo="Sin resultados" texto="Prueba con otros ingredientes.">
-          <ion-button fill="outline" (click)="soloFaciles = false">Quitar filtros</ion-button>
-        </app-estado-vacio>
-      }
-    </div>
+    @if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (error()) {
+      <ion-note color="danger">{{ error() }}</ion-note>
+    } @else {
+      <div class="lista">
+        @for (c of coincidencias(); track c.receta.id; let n = $index) {
+          <app-tarjeta-receta class="entrada" [style.--orden]="n" [receta]="c.receta"
+                              [etiqueta]="c.porcentaje + '% Match'" [completa]="c.faltan.length === 0" />
+        } @empty {
+          <app-estado-vacio icono="search-outline" titulo="Sin resultados" texto="Prueba con otros ingredientes.">
+            <ion-button fill="outline" (click)="quitarFiltros()">Quitar filtros</ion-button>
+          </app-estado-vacio>
+        }
+      </div>
+    }
   </div>
 </ion-content>
