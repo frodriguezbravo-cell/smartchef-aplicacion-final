@@ -5,6 +5,7 @@ import { IonContent, IonBackButton, IonIcon, IonButton, IonRouterLink, IonSpinne
          AlertController, ToastController } from '@ionic/angular';
 import { RecetaService } from '../../servicios/receta.service';
 import { AuthService } from '../../servicios/auth.service';
+import { ListaCompraService } from '../../servicios/lista-compra.service';
 import { RecetaDetalle } from '../../modelos/receta';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
 
@@ -18,6 +19,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 export class RecetaDetallePage implements OnInit {
   private recetaService = inject(RecetaService);
   private router = inject(Router);
+  private listaService = inject(ListaCompraService);
   private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
   authService = inject(AuthService);
@@ -71,6 +73,16 @@ export class RecetaDetallePage implements OnInit {
         this.router.navigateByUrl('/app/inicio', { replaceUrl: true });
       },
       error: err => this.avisar(err.error?.detail ?? 'No se ha podido retirar la receta', 'danger'),
+    });
+  }
+
+  anadirFaltantes(r: RecetaDetalle) {
+    this.listaService.desdeReceta({ idReceta: r.id, raciones: this.raciones }).subscribe({
+      next: () => {
+        this.avisar('Faltantes añadidos a tu lista', 'success');
+        this.router.navigateByUrl('/app/despensa/lista-compra');
+      },
+      error: err => this.avisar(err.error?.detail ?? 'No se ha podido crear la lista', 'danger'),
     });
   }
 
