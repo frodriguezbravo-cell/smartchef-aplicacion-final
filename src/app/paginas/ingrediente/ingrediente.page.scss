@@ -38,3 +38,11 @@ ion-button.eliminar {
   --background: var(--app-rojo-suave);
   --border-width: 1.5px;
 }
+
+ion-searchbar { padding: 0 0 8px; }
+
+.error {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+}
