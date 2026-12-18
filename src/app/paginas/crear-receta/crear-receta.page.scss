@@ -115,3 +115,21 @@ ion-button.eliminar {
   --background: var(--app-rojo-suave);
   --border-width: 1.5px;
 }
+
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.anadir {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 10px;
+
+  ion-searchbar { padding: 0; }
+  .dos-columnas { gap: 8px; }
+}
+
+.error {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+}

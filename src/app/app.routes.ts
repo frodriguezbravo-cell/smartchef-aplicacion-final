@@ -55,6 +55,8 @@ export const routes: Routes = [
     loadComponent: () => import('./paginas/ingrediente/ingrediente.page').then(m => m.IngredientePage) },
   { path: 'crear-receta',
     loadComponent: () => import('./paginas/crear-receta/crear-receta.page').then(m => m.CrearRecetaPage) },
+  { path: 'crear-receta/:id',
+    loadComponent: () => import('./paginas/crear-receta/crear-receta.page').then(m => m.CrearRecetaPage) },
   { path: 'registrar-comida',
     loadComponent: () => import('./paginas/registrar-comida/registrar-comida.page').then(m => m.RegistrarComidaPage) },
 

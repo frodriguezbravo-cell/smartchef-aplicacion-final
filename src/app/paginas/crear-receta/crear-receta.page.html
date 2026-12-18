@@ -1,31 +1,79 @@
 <ion-content>
   <div class="cabecera centrada">
     <ion-back-button class="cuadro" defaultHref="/app/buscar/colecciones" text="" icon="arrow-back"></ion-back-button>
-    <h1>Crear Receta</h1>
+    <h1>{{ esEdicion() ? 'Editar Receta' : 'Crear Receta' }}</h1>
   </div>
 
   <div class="contenido">
     <p class="titulo-grupo">Foto de la receta</p>
     <div class="foto">
-      <img src="assets/fotos/pesto-nueces.jpg" alt="Tallarines al pesto con nueces" />
+      <img src="assets/fotos/pesto-nueces.jpg" alt="Foto de la receta" />
       <button class="cambiar"><ion-icon name="camera-outline"></ion-icon> Cambiar Imagen</button>
     </div>
 
     <p class="titulo-grupo">Nombre de la receta</p>
-    <ion-input class="campo" value="Tallarines al Pesto con Nueces" aria-label="Nombre de la receta"></ion-input>
+    <ion-input class="campo" placeholder="Ej.: Tallarines al pesto" [(ngModel)]="datos.titulo"
+               aria-label="Nombre de la receta"></ion-input>
 
     <p class="titulo-grupo">Descripción</p>
-    <ion-textarea class="campo" [autoGrow]="true" aria-label="Descripción"
-                  value="Una deliciosa pasta fresca con pesto casero de albahaca, piñones y nueces tostadas."></ion-textarea>
+    <ion-textarea class="campo" [autoGrow]="true" placeholder="Cuenta en qué consiste la receta..."
+                  [(ngModel)]="datos.descripcion" aria-label="Descripción"></ion-textarea>
 
-    <div class="titulo-con-accion">
-      <p class="titulo-grupo">Ingredientes necesarios</p>
-      <button (click)="anadirIngrediente()"><ion-icon name="add"></ion-icon> Añadir</button>
+    <div class="dos-columnas">
+      <div>
+        <p class="titulo-grupo">Tipo de plato</p>
+        <ion-select class="campo" interface="action-sheet" [(ngModel)]="datos.tipoPlato"
+                    aria-label="Tipo de plato" cancelText="Cancelar">
+          @for (t of tiposPlato; track t.codigo) {
+            <ion-select-option [value]="t.codigo">{{ t.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+      <div>
+        <p class="titulo-grupo">Cocina</p>
+        <ion-select class="campo" interface="action-sheet" [(ngModel)]="datos.tipoCocina"
+                    aria-label="Tipo de cocina" cancelText="Cancelar">
+          @for (c of cocinas; track c.codigo) {
+            <ion-select-option [value]="c.codigo">{{ c.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
     </div>
-    @for (i of ingredientes; track $index) {
+
+    <div class="dos-columnas">
+      <div>
+        <p class="titulo-grupo">Dificultad</p>
+        <ion-select class="campo" interface="action-sheet" [(ngModel)]="datos.dificultad"
+                    aria-label="Dificultad" cancelText="Cancelar">
+          @for (d of dificultades; track d.codigo) {
+            <ion-select-option [value]="d.codigo">{{ d.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+      <div>
+        <p class="titulo-grupo">Raciones</p>
+        <ion-input class="campo" type="number" [(ngModel)]="datos.raciones" aria-label="Raciones"></ion-input>
+      </div>
+    </div>
+
+    <div class="dos-columnas">
+      <div>
+        <p class="titulo-grupo">Preparación (min)</p>
+        <ion-input class="campo" type="number" [(ngModel)]="datos.tiempoPreparacionMin"
+                   aria-label="Minutos de preparación"></ion-input>
+      </div>
+      <div>
+        <p class="titulo-grupo">Cocción (min)</p>
+        <ion-input class="campo" type="number" [(ngModel)]="datos.tiempoCoccionMin"
+                   aria-label="Minutos de cocción"></ion-input>
+      </div>
+    </div>
+
+    <p class="titulo-grupo">Ingredientes necesarios</p>
+    @for (l of lineas(); track $index) {
       <div class="fila-blanca">
-        <span><strong>{{ i.nombre }}</strong> {{ i.cantidad }}</span>
-        <button class="papelera" (click)="quitarIngrediente(i)" aria-label="Quitar ingrediente">
+        <span><strong>{{ l.nombre }}</strong> {{ l.cantidad }} {{ l.unidad }}</span>
+        <button class="papelera" (click)="quitarIngrediente($index)" aria-label="Quitar ingrediente">
           <ion-icon name="trash-outline"></ion-icon>
         </button>
       </div>
@@ -33,11 +81,35 @@
       <app-estado-vacio icono="cart-outline" titulo="Sin ingredientes" texto="Añade al menos uno." />
     }
 
-    <div class="titulo-con-accion">
-      <p class="titulo-grupo">Pasos de preparación</p>
-      <button (click)="anadirPaso()"><ion-icon name="add"></ion-icon> Añadir Paso</button>
+    <div class="anadir">
+      <ion-searchbar placeholder="Buscar ingrediente..." [(ngModel)]="busqueda"
+                     [debounce]="400" (ionInput)="buscarIngredientes()"></ion-searchbar>
+      <ion-select class="campo" interface="action-sheet" placeholder="Elige el ingrediente"
+                  [(ngModel)]="nuevoId" aria-label="Ingrediente" cancelText="Cancelar">
+        @for (o of opciones(); track o.id) {
+          <ion-select-option [value]="o.id">{{ o.nombre }}</ion-select-option>
+        }
+      </ion-select>
+      <div class="dos-columnas">
+        <ion-input class="campo" type="number" [(ngModel)]="nuevaCantidad" aria-label="Cantidad"></ion-input>
+        <ion-select class="campo" interface="action-sheet" [(ngModel)]="nuevaUnidad"
+                    aria-label="Unidad" cancelText="Cancelar">
+          <ion-select-option value="G">g</ion-select-option>
+          <ion-select-option value="KG">kg</ion-select-option>
+          <ion-select-option value="ML">ml</ion-select-option>
+          <ion-select-option value="L">l</ion-select-option>
+          <ion-select-option value="UD">unidades</ion-select-option>
+          <ion-select-option value="CUCHARADA">cucharadas</ion-select-option>
+          <ion-select-option value="CUCHARADITA">cucharaditas</ion-select-option>
+        </ion-select>
+      </div>
+      <ion-button expand="block" fill="outline" (click)="anadirIngrediente()" [disabled]="nuevoId === null">
+        <ion-icon slot="start" name="add"></ion-icon> Añadir ingrediente
+      </ion-button>
     </div>
-    @for (p of pasos; track $index) {
+
+    <p class="titulo-grupo">Pasos de preparación</p>
+    @for (p of pasos(); track $index) {
       <div class="fila-blanca paso">
         <ion-icon name="reorder-two-outline" class="arrastrar"></ion-icon>
         <div>
@@ -50,25 +122,31 @@
       </div>
     }
 
-    <div class="resumen">
-      <div><small>Tiempo</small><strong>⏱️ 15 min</strong></div>
-      <div><small>Dificultad</small><strong><app-chip-dificultad [dificultad]="'FACIL'" /></strong></div>
-      <div><small>Coste</small><strong>€ Económico</strong></div>
+    <div class="anadir">
+      <ion-textarea class="campo" [autoGrow]="true" placeholder="Describe el paso..."
+                    [(ngModel)]="nuevoPaso" aria-label="Nuevo paso"></ion-textarea>
+      <ion-button expand="block" fill="outline" (click)="anadirPaso()" [disabled]="nuevoPaso.trim() === ''">
+        <ion-icon slot="start" name="add"></ion-icon> Añadir paso
+      </ion-button>
     </div>
 
-    <p class="titulo-grupo">Preferencias alimentarias</p>
-    <div class="pildoras">
-      @for (p of preferencias; track p) {
-        <ion-chip class="pildora" [class.activo]="elegidas.includes(p)" (click)="cambiarPreferencia(p)">{{ p }}</ion-chip>
-      }
+    <div class="resumen">
+      <div><small>Tiempo</small><strong>⏱️ {{ datos.tiempoPreparacionMin + datos.tiempoCoccionMin }} min</strong></div>
+      <div><small>Dificultad</small><strong><app-chip-dificultad [dificultad]="nombreDificultad()" /></strong></div>
+      <div><small>Raciones</small><strong>🍽️ {{ datos.raciones }}</strong></div>
     </div>
+
+    @if (error()) {
+      <ion-note color="danger" class="error">{{ error() }}</ion-note>
+    }
   </div>
 </ion-content>
 
 <ion-footer>
   <div class="botonera">
-    <ion-button expand="block" routerLink="/app/buscar/colecciones" routerDirection="back">Guardar Receta</ion-button>
-    <ion-button expand="block" fill="outline" color="danger" class="eliminar"
-                routerLink="/app/buscar/colecciones" routerDirection="back">Eliminar Receta</ion-button>
+    <ion-button expand="block" (click)="guardar()"
+                [disabled]="guardando() || datos.titulo.trim() === '' || lineas().length === 0 || pasos().length === 0">
+      Guardar Receta
+    </ion-button>
   </div>
 </ion-footer>
