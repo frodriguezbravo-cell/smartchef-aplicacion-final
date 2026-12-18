@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonCard, IonIcon } from '@ionic/angular';
-import { Receta } from '../../modelos/receta';
+import { RecetaTarjeta } from '../../modelos/receta';
 
 @Component({
   selector: 'app-tarjeta-mini',
@@ -10,6 +10,6 @@ import { Receta } from '../../modelos/receta';
   imports: [IonCard, IonIcon, RouterLink],
 })
 export class TarjetaMiniComponent {
-  receta = input.required<Receta>();
+  receta = input.required<RecetaTarjeta>();
   ruta = input('/app/buscar/receta');
 }

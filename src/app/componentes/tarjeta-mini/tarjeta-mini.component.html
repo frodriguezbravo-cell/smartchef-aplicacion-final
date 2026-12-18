@@ -1,13 +1,13 @@
 <ion-card [routerLink]="[ruta(), receta().id]" [button]="true">
   <div class="foto">
-    <img [src]="receta().foto" [alt]="receta().nombre" loading="lazy" />
+    <img [src]="receta().imagenUrl ?? 'assets/fotos/ensalada.jpg'" [alt]="receta().titulo" loading="lazy" />
   </div>
   <div class="cuerpo">
     <div class="arriba">
-      <span class="etiqueta">{{ receta().etiqueta }}</span>
-      <ion-icon [name]="receta().favorita ? 'heart' : 'heart-outline'"></ion-icon>
+      <span class="etiqueta">{{ receta().dificultad }}</span>
+      <ion-icon name="heart"></ion-icon>
     </div>
-    <h3>{{ receta().nombre }}</h3>
-    <p><ion-icon name="time-outline"></ion-icon> {{ receta().minutos }} min &nbsp; € {{ receta().coste }}</p>
+    <h3>{{ receta().titulo }}</h3>
+    <p><ion-icon name="time-outline"></ion-icon> {{ receta().tiempoTotalMin ?? '—' }} min &nbsp; 🍽️ {{ receta().raciones }}</p>
   </div>
 </ion-card>

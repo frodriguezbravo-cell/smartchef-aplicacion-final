@@ -12,18 +12,24 @@
 
   <div class="contenido">
     <div class="pildoras">
-      <ion-chip class="pildora" [class.activo]="filtro === 'TODOS'" (click)="filtro = 'TODOS'">Todos (12)</ion-chip>
+      <ion-chip class="pildora" [class.activo]="filtro === 'TODOS'" (click)="filtro = 'TODOS'">
+        Todos ({{ recetas().length }})
+      </ion-chip>
       <ion-chip class="pildora" [class.activo]="filtro === 'RAPIDOS'" (click)="filtro = 'RAPIDOS'">Rápidos</ion-chip>
-      <ion-chip class="pildora" [class.activo]="filtro === 'GLUTEN'" (click)="filtro = 'GLUTEN'">Sin Gluten</ion-chip>
       <ion-chip class="pildora" routerLink="/app/buscar">Buscar</ion-chip>
     </div>
 
-    <div class="rejilla">
-      @for (r of recetasVisibles; track r.id; let n = $index) {
-        <app-tarjeta-mini class="entrada" [style.--orden]="n" [receta]="r" />
-      } @empty {
-        <app-estado-vacio class="todo-el-ancho" icono="heart-outline" titulo="Sin favoritos" />
-      }
-    </div>
+    @if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else {
+      <div class="rejilla">
+        @for (r of recetasVisibles(); track r.id; let n = $index) {
+          <app-tarjeta-mini class="entrada" [style.--orden]="n" [receta]="r" />
+        } @empty {
+          <app-estado-vacio class="todo-el-ancho" icono="heart-outline"
+                            [titulo]="error() || 'Sin favoritos'" texto="Pulsa el corazón en una receta para guardarla." />
+        }
+      </div>
+    }
   </div>
 </ion-content>

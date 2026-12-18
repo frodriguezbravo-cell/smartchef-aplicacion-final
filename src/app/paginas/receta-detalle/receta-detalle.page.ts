@@ -6,6 +6,7 @@ import { IonContent, IonBackButton, IonIcon, IonButton, IonRouterLink, IonSpinne
 import { RecetaService } from '../../servicios/receta.service';
 import { AuthService } from '../../servicios/auth.service';
 import { ListaCompraService } from '../../servicios/lista-compra.service';
+import { ColeccionService } from '../../servicios/coleccion.service';
 import { RecetaDetalle } from '../../modelos/receta';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
 
@@ -20,6 +21,7 @@ export class RecetaDetallePage implements OnInit {
   private recetaService = inject(RecetaService);
   private router = inject(Router);
   private listaService = inject(ListaCompraService);
+  private coleccionService = inject(ColeccionService);
   private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
   authService = inject(AuthService);
@@ -30,6 +32,7 @@ export class RecetaDetallePage implements OnInit {
   cargando = signal(true);
   error = signal('');
   raciones = 2;
+  favorita = signal(false);
 
   ngOnInit() {
     this.recetaService.obtener(Number(this.id())).subscribe({
@@ -73,6 +76,16 @@ export class RecetaDetallePage implements OnInit {
         this.router.navigateByUrl('/app/inicio', { replaceUrl: true });
       },
       error: err => this.avisar(err.error?.detail ?? 'No se ha podido retirar la receta', 'danger'),
+    });
+  }
+
+  guardarFavorita(r: RecetaDetalle) {
+    this.coleccionService.guardarReceta('Favoritas', r.id).subscribe({
+      next: () => {
+        this.favorita.set(true);
+        this.avisar('Guardada en Favoritas', 'success');
+      },
+      error: err => this.avisar(err.error?.detail ?? 'No se ha podido guardar', 'danger'),
     });
   }
 

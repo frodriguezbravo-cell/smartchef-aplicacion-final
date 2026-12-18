@@ -14,7 +14,9 @@
             <ion-icon name="trash-outline"></ion-icon>
           </button>
         }
-        <button class="redondo rojo" aria-label="Favorita"><ion-icon name="heart-outline"></ion-icon></button>
+        <button class="redondo rojo" (click)="guardarFavorita(r)" aria-label="Guardar en favoritas">
+          <ion-icon [name]="favorita() ? 'heart' : 'heart-outline'"></ion-icon>
+        </button>
       </div>
     </div>
 
