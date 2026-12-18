@@ -1,8 +1,10 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { IonContent, IonBackButton, IonIcon, IonButton, IonRouterLink, IonSpinner } from '@ionic/angular';
+import { Router, RouterLink } from '@angular/router';
+import { IonContent, IonBackButton, IonIcon, IonButton, IonRouterLink, IonSpinner,
+         AlertController, ToastController } from '@ionic/angular';
 import { RecetaService } from '../../servicios/receta.service';
+import { AuthService } from '../../servicios/auth.service';
 import { RecetaDetalle } from '../../modelos/receta';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
 
@@ -15,6 +17,10 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 })
 export class RecetaDetallePage implements OnInit {
   private recetaService = inject(RecetaService);
+  private router = inject(Router);
+  private alertCtrl = inject(AlertController);
+  private toastCtrl = inject(ToastController);
+  authService = inject(AuthService);
 
   id = input<string>();
 
@@ -40,6 +46,37 @@ export class RecetaDetallePage implements OnInit {
   foto(r: RecetaDetalle): string {
     const portada = r.fotos.find(f => f.portada) ?? r.fotos[0];
     return portada?.url ?? r.imagenUrl ?? 'assets/fotos/pollo-rustico-detalle.jpg';
+  }
+
+  puedeGestionar(): boolean {
+    return this.authService.tieneRol('CHEF') || this.authService.tieneRol('ADMIN');
+  }
+
+  async retirar(r: RecetaDetalle) {
+    const alerta = await this.alertCtrl.create({
+      header: 'Retirar receta',
+      message: `¿Seguro que quieres retirar «${r.titulo}»? Dejará de salir en el catálogo.`,
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        { text: 'Retirar', role: 'destructive', handler: () => this.confirmarRetirada(r.id) },
+      ],
+    });
+    await alerta.present();
+  }
+
+  private confirmarRetirada(id: number) {
+    this.recetaService.retirar(id).subscribe({
+      next: () => {
+        this.avisar('Receta retirada', 'success');
+        this.router.navigateByUrl('/app/inicio', { replaceUrl: true });
+      },
+      error: err => this.avisar(err.error?.detail ?? 'No se ha podido retirar la receta', 'danger'),
+    });
+  }
+
+  private async avisar(mensaje: string, color: string) {
+    const toast = await this.toastCtrl.create({ message: mensaje, duration: 2500, color });
+    await toast.present();
   }
 
   menos() {
