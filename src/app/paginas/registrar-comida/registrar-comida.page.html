@@ -8,16 +8,15 @@
     <div class="dos-columnas">
       <div>
         <p class="titulo-grupo">Fecha</p>
-        <div class="campo-fijo">Hoy (14 Oct) <ion-icon name="calendar-outline"></ion-icon></div>
+        <div class="campo-fijo">Hoy ({{ fechaTexto() }}) <ion-icon name="calendar-outline"></ion-icon></div>
       </div>
       <div>
         <p class="titulo-grupo">Momento del día</p>
         <ion-select class="campo" interface="action-sheet" [(ngModel)]="momento"
                     aria-label="Momento del día" cancelText="Cancelar">
-          <ion-select-option value="Desayuno">Desayuno</ion-select-option>
-          <ion-select-option value="Almuerzo">Almuerzo</ion-select-option>
-          <ion-select-option value="Merienda">Merienda</ion-select-option>
-          <ion-select-option value="Cena">Cena</ion-select-option>
+          <ion-select-option value="DESAYUNO">Desayuno</ion-select-option>
+          <ion-select-option value="COMIDA">Comida</ion-select-option>
+          <ion-select-option value="CENA">Cena</ion-select-option>
         </ion-select>
       </div>
     </div>
@@ -30,10 +29,21 @@
 
     @if (origen === 'RECETA') {
       <p class="titulo-grupo">Receta cocinada</p>
-      <div class="campo-fijo">{{ receta.nombre }} 🍳 <ion-icon name="search-outline"></ion-icon></div>
+      <ion-select class="campo" interface="action-sheet" placeholder="Elige la receta"
+                  [(ngModel)]="idReceta" aria-label="Receta" cancelText="Cancelar">
+        @for (r of recetas(); track r.id) {
+          <ion-select-option [value]="r.id">{{ r.titulo }}</ion-select-option>
+        }
+      </ion-select>
+
+      <div class="campo-fijo descontar">
+        <span>Descontar ingredientes de la despensa</span>
+        <ion-toggle [(ngModel)]="descontar" aria-label="Descontar de la despensa"></ion-toggle>
+      </div>
     } @else {
       <p class="titulo-grupo">¿Qué has comido?</p>
-      <ion-input class="campo" placeholder="Ej.: Ensalada de la casa" aria-label="Comida"></ion-input>
+      <ion-input class="campo" placeholder="Ej.: Ensalada de la casa" [(ngModel)]="descripcion"
+                 aria-label="Comida"></ion-input>
     }
 
     <p class="titulo-grupo">Raciones consumidas</p>
@@ -45,18 +55,25 @@
       </div>
     </div>
 
-    <p class="titulo-grupo">Calorías estimadas</p>
-    <div class="campo-fijo">{{ calorias }} kcal</div>
-    <p class="ayuda">Sugerido automáticamente: {{ receta.calorias }} kcal por ración (x{{ raciones }} raciones).</p>
+    <p class="titulo-grupo">Calorías</p>
+    @if (origen === 'RECETA') {
+      <div class="campo-fijo">Se calculan con la receta</div>
+      <p class="ayuda">La app suma las calorías de la receta por las raciones que indiques.</p>
+    } @else {
+      <ion-input class="campo" type="number" placeholder="Ej.: 450" [(ngModel)]="calorias"
+                 aria-label="Calorías"></ion-input>
+    }
 
-    <p class="titulo-grupo">Notas de la comida</p>
-    <ion-textarea class="campo" [autoGrow]="true" aria-label="Notas"
-                  placeholder="Ej. Quedó delicioso, tal vez añadir menos albahaca la próxima vez..."></ion-textarea>
+    @if (error()) {
+      <ion-note color="danger" class="error">{{ error() }}</ion-note>
+    }
   </div>
 </ion-content>
 
 <ion-footer>
   <div class="botonera">
-    <ion-button expand="block" routerLink="/app/historial" routerDirection="back">Registrar Comida</ion-button>
+    <ion-button expand="block" (click)="registrar()" [disabled]="guardando() || !puedeRegistrar()">
+      Registrar Comida
+    </ion-button>
   </div>
 </ion-footer>
