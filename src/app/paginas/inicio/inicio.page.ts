@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonSearchbar, IonChip, IonButton, IonSpinner, IonNote } from '@ionic/angular';
-import { USUARIO } from '../../datos/usuario';
+import { AuthService } from '../../servicios/auth.service';
 import { RecetaService } from '../../servicios/receta.service';
 import { RecetaTarjeta } from '../../modelos/receta';
 import { AvisoComponent } from '../../componentes/aviso/aviso.component';
@@ -19,7 +19,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 export class InicioPage implements OnInit {
   private recetaService = inject(RecetaService);
 
-  usuario = USUARIO;
+  nombre = inject(AuthService).nombreCorto();
 
   recetas = signal<RecetaTarjeta[]>([]);
   cargando = signal(false);

@@ -3,10 +3,10 @@
     <div class="saludo">
       <div>
         <p>Hola de nuevo,</p>
-        <h1>{{ usuario.nombreCorto }} Cocina 🍳</h1>
+        <h1>{{ nombre }} Cocina 🍳</h1>
       </div>
       <a class="avatar" routerLink="/app/inicio/perfil" aria-label="Mi perfil">
-        <img [src]="usuario.fotoChef" [alt]="usuario.nombre" />
+        <img src="assets/fotos/avatar-chef.jpg" [alt]="nombre" />
       </a>
     </div>
 

@@ -21,7 +21,22 @@ export class AuthService {
   guardarToken(token: string) { localStorage.setItem('token', token); }
   token(): string | null { return localStorage.getItem('token'); }
   logueado(): boolean { return this.token() !== null; }
-  cerrarSesion() { localStorage.removeItem('token'); }
+  cerrarSesion() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+  }
+
+  guardarUsuario(usuario: UsuarioDato) { localStorage.setItem('usuario', JSON.stringify(usuario)); }
+
+  usuario(): UsuarioDato | null {
+    const json = localStorage.getItem('usuario');
+    return json ? JSON.parse(json) : null;
+  }
+
+  nombreCorto(): string {
+    const u = this.usuario();
+    return (u?.nombre || u?.username || '').split(' ')[0];
+  }
 
   private datosToken(): any {
     const token = this.token();

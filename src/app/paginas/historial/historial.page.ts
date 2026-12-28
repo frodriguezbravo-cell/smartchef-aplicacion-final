@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonBackButton, IonIcon, IonButton, IonSpinner } from '@ionic/angular';
-import { USUARIO } from '../../datos/usuario';
+import { AuthService } from '../../servicios/auth.service';
 import { RegistroService } from '../../servicios/registro.service';
 import { DiaSemana, MomentoComida, Semana } from '../../modelos/registro';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
@@ -15,7 +15,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 export class HistorialPage {
   private registroService = inject(RegistroService);
 
-  usuario = USUARIO;
+  nombre = inject(AuthService).nombreCorto();
 
   semana = signal<Semana | null>(null);
   cargando = signal(true);

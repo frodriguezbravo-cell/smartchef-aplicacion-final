@@ -28,6 +28,7 @@ export class LoginPage {
     this.authService.login(this.datos).subscribe({
       next: respuesta => {
         this.authService.guardarToken(respuesta.token);
+        this.authService.guardarUsuario(respuesta.usuario);
         this.entrando.set(false);
         this.router.navigateByUrl('/app/inicio', { replaceUrl: true });
       },
