@@ -5,17 +5,35 @@
 
   <div class="contenido">
     <div class="persona">
-      <img [src]="usuario.foto" [alt]="usuario.nombre" />
-      <h1>{{ usuario.nombre }}</h1>
-      <p>Hogar: {{ usuario.hogar }} | Foco: {{ usuario.foco }}</p>
+      <img src="assets/fotos/perfil.jpg" [alt]="usuario?.nombre ?? ''" />
+      <h1>{{ usuario?.nombre || usuario?.username }}</h1>
+      <p>&#64;{{ usuario?.username }} | {{ usuario?.email }}</p>
+      <span class="rol">{{ usuario?.rol }}</span>
     </div>
 
     <h2>Preferencias Alimentarias</h2>
-    @for (p of usuario.preferencias; track p.nombre) {
+    @if (preferencias(); as p) {
       <div class="fila">
-        <span>{{ p.nombre }}</span>
-        <strong>{{ p.valor }}</strong>
+        <span>Vegetariano</span>
+        <strong>{{ p.vegetariana ? 'Sí' : 'No' }}</strong>
       </div>
+      <div class="fila">
+        <span>Sin gluten</span>
+        <strong>{{ p.sinGluten ? 'Sí' : 'No' }}</strong>
+      </div>
+      <div class="fila">
+        <span>Recetas rápidas</span>
+        <ion-toggle [checked]="p.rapida" (ionChange)="cambiar($event.detail.checked, p.economica)"
+                    aria-label="Recetas rápidas"></ion-toggle>
+      </div>
+      <div class="fila">
+        <span>Recetas económicas</span>
+        <ion-toggle [checked]="p.economica" (ionChange)="cambiar(p.rapida, $event.detail.checked)"
+                    aria-label="Recetas económicas"></ion-toggle>
+      </div>
+    }
+    @if (error()) {
+      <ion-note color="danger">{{ error() }}</ion-note>
     }
 
     <a class="alertas" routerLink="/app/inicio/ajustes">
