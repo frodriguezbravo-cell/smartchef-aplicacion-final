@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { IonContent, IonSearchbar, IonChip, IonButton, IonSpinner, IonNote } from '@ionic/angular';
 import { AuthService } from '../../servicios/auth.service';
 import { RecetaService } from '../../servicios/receta.service';
+import { NotificacionService } from '../../servicios/notificacion.service';
 import { RecetaTarjeta } from '../../modelos/receta';
 import { AvisoComponent } from '../../componentes/aviso/aviso.component';
 import { TarjetaRecetaComponent } from '../../componentes/tarjeta-receta/tarjeta-receta.component';
@@ -18,6 +19,7 @@ import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vaci
 })
 export class InicioPage implements OnInit {
   private recetaService = inject(RecetaService);
+  notificacionService = inject(NotificacionService);
 
   nombre = inject(AuthService).nombreCorto();
 
@@ -38,6 +40,10 @@ export class InicioPage implements OnInit {
 
   ngOnInit() {
     this.cargar(true);
+  }
+
+  ionViewWillEnter() {
+    this.notificacionService.contarNoLeidas();
   }
 
   cargar(reiniciar: boolean) {

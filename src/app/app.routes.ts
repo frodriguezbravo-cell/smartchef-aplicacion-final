@@ -19,6 +19,8 @@ export const routes: Routes = [
         loadComponent: () => import('./paginas/inicio/inicio.page').then(m => m.InicioPage) },
       { path: 'inicio/perfil',
         loadComponent: () => import('./paginas/perfil/perfil.page').then(m => m.PerfilPage) },
+      { path: 'inicio/notificaciones',
+        loadComponent: () => import('./paginas/notificaciones/notificaciones.page').then(m => m.NotificacionesPage) },
       { path: 'inicio/ajustes',
         loadComponent: () => import('./paginas/ajustes/ajustes.page').then(m => m.AjustesPage) },
       { path: 'inicio/receta/:id',

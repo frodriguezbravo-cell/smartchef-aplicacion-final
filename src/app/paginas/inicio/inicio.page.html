@@ -10,8 +10,11 @@
       </a>
     </div>
 
-    <app-aviso routerLink="/app/despensa" titulo="2 ingredientes vencen pronto"
-               texto="Tu pechuga de pollo y tomates expiran mañana." />
+    @if (notificacionService.noLeidas() > 0) {
+      <app-aviso routerLink="/app/inicio/notificaciones"
+                 [titulo]="'Tienes ' + notificacionService.noLeidas() + ' avisos sin leer'"
+                 [texto]="notificacionService.ultimoAviso()" />
+    }
 
     <h2>Recetas para ti</h2>
 

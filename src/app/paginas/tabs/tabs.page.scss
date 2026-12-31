@@ -15,3 +15,8 @@ ion-tab-button {
 }
 
 ion-tab-button.tab-selected ion-label { font-weight: 700; }
+
+ion-badge {
+  min-width: 18px;
+  font-size: 10px;
+}

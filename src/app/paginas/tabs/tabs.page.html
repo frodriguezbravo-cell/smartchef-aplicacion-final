@@ -4,6 +4,9 @@
     <ion-tab-button tab="inicio">
       <ion-icon name="home-outline"></ion-icon>
       <ion-label>Inicio</ion-label>
+      @if (notificacionService.noLeidas() > 0) {
+        <ion-badge color="primary">{{ notificacionService.noLeidas() }}</ion-badge>
+      }
     </ion-tab-button>
 
     <ion-tab-button tab="despensa">
