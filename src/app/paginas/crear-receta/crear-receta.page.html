@@ -7,8 +7,9 @@
   <div class="contenido">
     <p class="titulo-grupo">Foto de la receta</p>
     <div class="foto">
-      <img src="assets/fotos/pesto-nueces.jpg" alt="Foto de la receta" />
-      <button class="cambiar"><ion-icon name="camera-outline"></ion-icon> Cambiar Imagen</button>
+      <img [src]="vistaPrevia()" alt="Foto de la receta" />
+      <input #selector type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="elegirFoto($event)" />
+      <button class="cambiar" (click)="selector.click()"><ion-icon name="camera-outline"></ion-icon> Cambiar Imagen</button>
     </div>
 
     <p class="titulo-grupo">Nombre de la receta</p>

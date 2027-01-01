@@ -124,3 +124,18 @@ h2 { margin: 24px 0 10px; font-size: 19px; }
 
   p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ion-color-medium); }
 }
+
+.galeria {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 4px 0 16px;
+
+  img {
+    flex-shrink: 0;
+    width: 86px;
+    height: 86px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}
