@@ -4,27 +4,59 @@
       <ion-back-button defaultHref="/app/inicio" text=""></ion-back-button>
       <h1>Ajustes &amp; Reportes</h1>
     </div>
-    <p>Tu perfil nutricional, avisos y filtros</p>
+    <p>Tus avisos, preferencias e informes</p>
   </div>
 
   <div class="contenido">
-    <app-aviso titulo="Aviso de Caducidad" texto="Pechuga de pollo expira mañana." />
+    @if (notificacionService.noLeidas() > 0) {
+      <app-aviso routerLink="/app/inicio/notificaciones" titulo="Aviso de Caducidad"
+                 [texto]="notificacionService.ultimoAviso()" />
+    } @else {
+      <app-aviso tipo="exito" icono="checkmark" texto="No tienes avisos pendientes." />
+    }
 
-    <p class="titulo-grupo">Filtros &amp; Preferencias de {{ usuario.nombreCorto }}</p>
-    <div class="pildoras">
-      @for (f of filtros; track f) {
-        <ion-chip class="pildora" [class.activo]="activos.includes(f)" (click)="cambiar(f)">{{ f }}</ion-chip>
-      }
-    </div>
+    <p class="titulo-grupo">Filtros &amp; Preferencias de {{ nombre }}</p>
+    <a class="metrica" routerLink="/app/inicio/perfil">
+      <ion-icon name="options-outline" class="medalla"></ion-icon>
+      <div>
+        <strong>Recetas rápidas y económicas</strong>
+        <p>Cámbialas desde tu perfil</p>
+      </div>
+    </a>
 
     <p class="titulo-grupo">Métricas de Uso</p>
-    <div class="metrica">
-      <span class="medalla">🥇</span>
-      <div>
-        <strong>Tallarines Rústicos</strong>
-        <p>Cocinada 4 veces este mes</p>
-      </div>
-      <span class="top">Favorito Top</span>
-    </div>
+    @if (!puedeVerInformes()) {
+      <ion-note>Los informes de recetas populares son para chefs y administradores.</ion-note>
+    } @else if (cargando()) {
+      <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (error()) {
+      <ion-note color="danger">{{ error() }}</ion-note>
+    } @else if (informe(); as i) {
+      @for (r of i.masCocinadas; track r.idReceta; let n = $index) {
+        <a class="metrica" [routerLink]="['/app/inicio/receta', r.idReceta]">
+          <span class="medalla">{{ medallas[n] }}</span>
+          <div>
+            <strong>{{ r.titulo }}</strong>
+            <p>Cocinada {{ r.total }} veces</p>
+          </div>
+          @if (n === 0) {
+            <span class="top">Favorito Top</span>
+          }
+        </a>
+      } @empty {
+        <ion-note>Todavía nadie ha registrado comidas en estas fechas.</ion-note>
+      }
+
+      <p class="titulo-grupo">Más guardadas en colecciones</p>
+      @for (r of i.masGuardadas; track r.idReceta) {
+        <a class="metrica" [routerLink]="['/app/inicio/receta', r.idReceta]">
+          <ion-icon name="heart" class="medalla"></ion-icon>
+          <div>
+            <strong>{{ r.titulo }}</strong>
+            <p>Guardada {{ r.total }} veces</p>
+          </div>
+        </a>
+      }
+    }
   </div>
 </ion-content>

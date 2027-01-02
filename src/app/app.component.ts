@@ -8,7 +8,7 @@ import {
   notificationsOutline, timeOutline, calendarOutline, chevronForward, chevronDown,
   cameraOutline, reorderTwoOutline, folderOpenOutline, bookmarkOutline, openOutline,
   alertCircleOutline, cartOutline, pieChartOutline, mailOutline, personOutline,
-  logoGoogle, sadOutline, logOutOutline,
+  logoGoogle, sadOutline, logOutOutline, optionsOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -25,7 +25,7 @@ export class AppComponent {
       notificationsOutline, timeOutline, calendarOutline, chevronForward, chevronDown,
       cameraOutline, reorderTwoOutline, folderOpenOutline, bookmarkOutline, openOutline,
       alertCircleOutline, cartOutline, pieChartOutline, mailOutline, personOutline,
-      logoGoogle, sadOutline, logOutOutline,
+      logoGoogle, sadOutline, logOutOutline, optionsOutline,
     });
   }
 }
